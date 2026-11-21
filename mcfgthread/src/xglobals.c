@@ -881,6 +881,7 @@ __asm__ (
 "\n .equiv \"#__chkstk_arm64ec\", __chkstk"
 #  endif
 #endif
+"\n .text"
 );
 
 #if defined _MSC_VER
