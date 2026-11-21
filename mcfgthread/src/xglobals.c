@@ -130,9 +130,12 @@ static __MCF_NEVER_RETURN __MCF_FN_COLD
 void
 do_fail_fast(NTSTATUS status, void* addr)
   {
-    EXCEPTION_RECORD record = { .ExceptionCode = (ULONG) status,
-                                .ExceptionFlags = EXCEPTION_NONCONTINUABLE,
-                                .ExceptionAddress = addr };
+    EXCEPTION_RECORD record;
+    record.ExceptionCode = (ULONG) status;
+    record.ExceptionFlags = EXCEPTION_NONCONTINUABLE;
+    record.ExceptionRecord = nullptr;
+    record.ExceptionAddress = addr;
+    record.NumberParameters = 0;
     RaiseFailFastException(&record, nullptr, 0);
     __builtin_trap();
   }
