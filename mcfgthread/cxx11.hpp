@@ -73,8 +73,8 @@ class thread_specific_ptr;  // inspired by boost
 #endif
 
 /** Define shortcuts for `enable_if`.  */
-#define __MCF_SFINAE_ENABLE_IF(...)   typename ::std::enable_if<(bool) (__VA_ARGS__)>::type* = nullptr
-#define __MCF_SFINAE_DISABLE_IF(...)  typename ::std::enable_if<!(bool) (__VA_ARGS__)>::type* = nullptr
+#define __MCF_ENABLE_IF(...)   typename ::std::enable_if<static_cast<bool>(__VA_ARGS__)>::type* = nullptr
+#define __MCF_DISABLE_IF(...)  typename ::std::enable_if<!static_cast<bool>(__VA_ARGS__)>::type* = nullptr
 
 /** Declare prototypes for callback functions.  */
 template<typename... _Args> using _Vfn = void (_Args...);
@@ -198,7 +198,7 @@ __MCF_CXX14(constexpr)
 void
 __v_invoke(_Member _Class::* __memp, _Args&&... __args)
   {
-    ::std::mem_fn(__memp) (::std::forward<_Args>(__args)...);
+    ::std::mem_fn(__memp)(::std::forward<_Args>(__args)...);
   }
 
 template<class _Callable, typename... _Args>
@@ -206,7 +206,7 @@ __MCF_CXX14(constexpr)
 void
 __v_invoke(_Callable&& __callable, _Args&&... __args)
   {
-    ::std::forward<_Callable>(__callable) (::std::forward<_Args>(__args)...);
+    ::std::forward<_Callable>(__callable)(::std::forward<_Args>(__args)...);
   }
 
 #endif  // __cpp_lib_invoke
@@ -616,7 +616,7 @@ class condition_variable
     void
     wait(unique_lock_type& __lock, _Predicate&& __pred)
       {
-        while(!(bool) __pred())
+        while(!static_cast<bool>(__pred()))
           this->wait(__lock);
       }
 
@@ -641,9 +641,9 @@ class condition_variable
     wait_until(unique_lock_type& __lock, const chrono::time_point<_Clock, _Dur>& __abs_time,
                _Predicate&& __pred)
       {
-        while(!(bool) __pred())
+        while(!static_cast<bool>(__pred()))
           if(this->wait_until(__lock, __abs_time) == cv_status::timeout)
-            return __pred();
+            return static_cast<bool>(__pred());
         return true;
       }
 
@@ -725,7 +725,7 @@ class thread
     thread& operator=(const thread&) = delete;
 
     template<typename _Callable, typename... _Args,
-    __MCF_SFINAE_DISABLE_IF(::std::is_same<typename ::std::decay<_Callable>::type, thread>::value)>
+    __MCF_DISABLE_IF(::std::is_same<typename ::std::decay<_Callable>::type, thread>::value)>
     explicit thread(_Callable&& __callable, _Args&&... __args)
       {
         using _My_tuple = ::std::tuple<typename ::std::decay<_Callable>::type,
@@ -789,7 +789,8 @@ class thread
       }
 
     thread&
-    operator=(thread&& __other) noexcept
+    operator=(thread&& __other)
+      noexcept
       {
         if(this->_M_thr)
           ::std::terminate();
@@ -800,7 +801,8 @@ class thread
         return *this;
       }
 
-    ~thread() noexcept
+    ~thread()
+      noexcept
       {
         if(this->_M_thr)
           ::std::terminate();
@@ -869,7 +871,7 @@ class thread
     hardware_concurrency()
       noexcept
       {
-        return (unsigned) ::_MCF_get_processor_count();
+        return static_cast<unsigned>(::_MCF_get_processor_count());
       }
   };
 
@@ -1036,7 +1038,7 @@ class thread_specific_ptr
     get()
       const noexcept
       {
-        return (pointer) ::_MCF_tls_get(this->_M_key);
+        return static_cast<pointer>(::_MCF_tls_get(this->_M_key));
       }
 
     explicit operator bool()
@@ -1046,19 +1048,21 @@ class thread_specific_ptr
       }
 
     typename ::std::add_lvalue_reference<element_type>::type
-    operator*() const noexcept
+    operator*()
+      const noexcept
       {
         void* __ptr = ::_MCF_tls_get(this->_M_key);
         __MCF_ASSERT(__ptr);
-        return *(pointer) __ptr;
+        return *static_cast<pointer>(__ptr);
       }
 
     pointer
-    operator->() const noexcept
+    operator->()
+      const noexcept
       {
         void* __ptr = ::_MCF_tls_get(this->_M_key);
         __MCF_ASSERT(__ptr);
-        return (pointer) __ptr;
+        return static_cast<pointer>(__ptr);
       }
 
     void
@@ -1080,7 +1084,7 @@ class thread_specific_ptr
       {
         void* __ptr_old = nullptr;
         ::_MCF_tls_xset(this->_M_key, &__ptr_old, nullptr);
-        return (pointer) __ptr_old;
+        return static_cast<pointer>(__ptr_old);
       }
   };
 
