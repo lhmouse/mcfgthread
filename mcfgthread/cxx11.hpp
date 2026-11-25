@@ -91,8 +91,7 @@ constexpr int64_t _Max_ms = 0x7FFFFFFFFFFFFC00;
  * @since 1.4  */
 __MCF_CXX14(constexpr) inline
 int64_t
-__clamp_duration(const chrono::milliseconds& __ms)
-  noexcept
+__clamp_duration(const chrono::milliseconds& __ms) noexcept
   {
     if(__ms.count() < 0)
       return 0;
@@ -130,8 +129,7 @@ __clamp_duration(const _Duration& __dur)
 /** Undocumented  */
 inline
 int
-__sleep_noninterruptible(int64_t* __timeout_opt)
-  noexcept
+__sleep_noninterruptible(int64_t* __timeout_opt) noexcept
   {
     ::_MCF_sleep_noninterruptible(__timeout_opt);
     return 0;
@@ -141,8 +139,8 @@ __sleep_noninterruptible(int64_t* __timeout_opt)
 template<typename _Rep, typename _Period, typename _Cond, typename... _Args>
 inline
 int
-__wait_for(const chrono::duration<_Rep, _Period>& __rel_time, _Cond&& __cnd,
-           _Args&&... __args)
+__wait_for(const chrono::duration<_Rep, _Period>& __rel_time,
+      _Cond&& __cnd, _Args&&... __args)
   {
     int64_t __timeout = _Noadl::__clamp_duration(__rel_time);
     __timeout *= -1;
@@ -154,7 +152,7 @@ template<typename _Dur, typename _Cond, typename... _Args>
 inline
 int
 __wait_until(const chrono::time_point<chrono::system_clock, _Dur>& __abs_time,
-             _Cond&& __cnd, _Args&&... __args)
+      _Cond&& __cnd, _Args&&... __args)
   {
     int64_t __timeout = _Noadl::__clamp_duration(__abs_time.time_since_epoch());
     return __cnd(__args..., &__timeout);
@@ -164,8 +162,8 @@ __wait_until(const chrono::time_point<chrono::system_clock, _Dur>& __abs_time,
 template<typename _Clock, typename _Dur, typename _Cond, typename... _Args>
 inline
 int
-__wait_until(const chrono::time_point<_Clock, _Dur>& __abs_time, _Cond&& __cnd,
-             _Args&&... __args)
+__wait_until(const chrono::time_point<_Clock, _Dur>& __abs_time,
+      _Cond&& __cnd, _Args&&... __args)
   {
     int __err;
     int64_t __timeout;
@@ -241,7 +239,8 @@ __v_invoke_tuple(_Tuple&& __t)
 template<typename _Tuple, typename... _Args>
 __MCF_CXX14(constexpr)
 void
-__do_v_invoke_tuple_v1(::std::integral_constant<size_t, 1>, _Tuple&& __t, _Args&&... __args)
+__do_v_invoke_tuple_v1(::std::integral_constant<size_t, 1>,
+      _Tuple&& __t, _Args&&... __args)
   {
     _Noadl::__v_invoke(::std::get<0>(::std::forward<_Tuple>(__t)),
                        ::std::forward<_Args>(__args)...);
@@ -250,7 +249,8 @@ __do_v_invoke_tuple_v1(::std::integral_constant<size_t, 1>, _Tuple&& __t, _Args&
 template<size_t _Index, typename _Tuple, typename... _Args>
 __MCF_CXX14(constexpr)
 void
-__do_v_invoke_tuple_v1(::std::integral_constant<size_t, _Index>, _Tuple&& __t, _Args&&... __args)
+__do_v_invoke_tuple_v1(::std::integral_constant<size_t, _Index>,
+      _Tuple&& __t, _Args&&... __args)
   {
     _Noadl::__do_v_invoke_tuple_v1(::std::integral_constant<size_t, _Index - 1>(),
                                    ::std::forward<_Tuple>(__t),
@@ -320,23 +320,20 @@ class mutex
 
     __MCF_CXX14(constexpr)
     native_handle_type
-    native_handle()
-      noexcept
+    native_handle() noexcept
       {
         return this->_M_mtx;
       }
 
     void
-    lock()
-      noexcept  // strengthened
+    lock() noexcept  // strengthened
       {
         int __err = ::_MCF_mutex_lock(this->_M_mtx, nullptr);
         __MCF_ASSERT(__err == 0);
       }
 
     bool
-    try_lock()
-      noexcept  // strengthened
+    try_lock() noexcept  // strengthened
       {
         int64_t __timeout = 0;
         int __err = ::_MCF_mutex_lock(this->_M_mtx, &__timeout);
@@ -360,8 +357,7 @@ class mutex
       }
 
     void
-    unlock()
-      noexcept  // strengthened
+    unlock() noexcept  // strengthened
       {
         ::_MCF_mutex_unlock(this->_M_mtx);
       }
@@ -390,23 +386,20 @@ class shared_mutex
 
     __MCF_CXX14(constexpr)
     native_handle_type
-    native_handle()
-      noexcept
+    native_handle() noexcept
       {
         return this->_M_smtx;
       }
 
     void
-    lock()
-      noexcept  // strengthened
+    lock() noexcept  // strengthened
       {
         int __err = ::_MCF_shared_mutex_lock_exclusive(this->_M_smtx, nullptr);
         __MCF_ASSERT(__err == 0);
       }
 
     bool
-    try_lock()
-      noexcept  // strengthened
+    try_lock() noexcept  // strengthened
       {
         int64_t __timeout = 0;
         int __err = ::_MCF_shared_mutex_lock_exclusive(this->_M_smtx, &__timeout);
@@ -432,23 +425,20 @@ class shared_mutex
       }
 
     void
-    unlock()
-      noexcept  // strengthened
+    unlock() noexcept  // strengthened
       {
         ::_MCF_shared_mutex_unlock(this->_M_smtx);
       }
 
     void
-    lock_shared()
-      noexcept  // strengthened
+    lock_shared() noexcept  // strengthened
       {
         int __err = ::_MCF_shared_mutex_lock_shared(this->_M_smtx, nullptr);
         __MCF_ASSERT(__err == 0);
       }
 
     bool
-    try_lock_shared()
-      noexcept  // strengthened
+    try_lock_shared() noexcept  // strengthened
       {
         int64_t __timeout = 0;
         int __err = ::_MCF_shared_mutex_lock_shared(this->_M_smtx, &__timeout);
@@ -474,8 +464,7 @@ class shared_mutex
       }
 
     void
-    unlock_shared()
-      noexcept  // strengthened
+    unlock_shared() noexcept  // strengthened
       {
         ::_MCF_shared_mutex_unlock(this->_M_smtx);
       }
@@ -501,15 +490,13 @@ class recursive_mutex
 
     __MCF_CXX14(constexpr)
     native_handle_type
-    native_handle()
-      noexcept
+    native_handle() noexcept
       {
         return this->_M_rmtx;
       }
 
     void
-    lock()
-      noexcept  // strengthened
+    lock() noexcept  // strengthened
       {
         int __err = ::__MCF_gthr_rc_mutex_recurse(this->_M_rmtx);
         if(__err != 0)
@@ -518,8 +505,7 @@ class recursive_mutex
       }
 
     bool
-    try_lock()
-      noexcept  // strengthened
+    try_lock() noexcept  // strengthened
       {
         int64_t __timeout = 0;
         int __err = ::__MCF_gthr_rc_mutex_recurse(this->_M_rmtx);
@@ -551,8 +537,7 @@ class recursive_mutex
       }
 
     void
-    unlock()
-      noexcept  // strengthened
+    unlock() noexcept  // strengthened
       {
         ::__MCF_gthr_rc_mutex_release(this->_M_rmtx);
       }
@@ -577,29 +562,25 @@ class condition_variable
 
     __MCF_CXX14(constexpr)
     native_handle_type
-    native_handle()
-      noexcept
+    native_handle() noexcept
       {
         return this->_M_cnd;
       }
 
     void
-    notify_one()
-      noexcept
+    notify_one() noexcept
       {
         ::_MCF_cond_signal(this->_M_cnd);
       }
 
     void
-    notify_all()
-      noexcept
+    notify_all() noexcept
       {
         ::_MCF_cond_signal_all(this->_M_cnd);
       }
 
     void
-    wait(unique_lock_type& __lock)
-      noexcept  // strengthened
+    wait(unique_lock_type& __lock) noexcept  // strengthened
       {
         __MCF_ASSERT(__lock.owns_lock());  // must own a mutex
         __MCF_ASSERT(__lock.mutex() != nullptr);
@@ -639,7 +620,7 @@ class condition_variable
     template<typename _Clock, typename _Dur, typename _Predicate>
     bool
     wait_until(unique_lock_type& __lock, const chrono::time_point<_Clock, _Dur>& __abs_time,
-               _Predicate&& __pred)
+          _Predicate&& __pred)
       {
         while(!static_cast<bool>(__pred()))
           if(this->wait_until(__lock, __abs_time) == cv_status::timeout)
@@ -666,7 +647,7 @@ class condition_variable
     template<typename _Rep, typename _Period, typename _Predicate>
     bool
     wait_for(unique_lock_type& __lock, const chrono::duration<_Rep, _Period>& __rel_time,
-             _Predicate&& __pred)
+          _Predicate&& __pred)
       {
         return this->wait_until(__lock, chrono::steady_clock::now() + __rel_time, __pred);
       }
@@ -780,8 +761,7 @@ class thread
         __sentry.get_deleter() = __complete_thread;
       }
 
-    thread(thread&& __other)
-      noexcept
+    thread(thread&& __other) noexcept
       {
         ::_MCF_thread* __thr = __other._M_thr;
         __other._M_thr = nullptr;
@@ -789,8 +769,7 @@ class thread
       }
 
     thread&
-    operator=(thread&& __other)
-      noexcept
+    operator=(thread&& __other) noexcept
       {
         if(this->_M_thr)
           ::std::terminate();
@@ -802,7 +781,6 @@ class thread
       }
 
     ~thread()
-      noexcept
       {
         if(this->_M_thr)
           ::std::terminate();
@@ -813,22 +791,19 @@ class thread
 
     __MCF_CXX14(constexpr)
     native_handle_type
-    native_handle()
-      noexcept
+    native_handle() noexcept
       {
         return this->_M_thr;
       }
 
     void
-    swap(thread& __other)
-      noexcept
+    swap(thread& __other) noexcept
       {
         ::std::swap(this->_M_thr, __other._M_thr);
       }
 
     bool
-    joinable()
-      const noexcept
+    joinable() const noexcept
       {
         return this->_M_thr != nullptr;
       }
@@ -849,8 +824,7 @@ class thread
       }
 
     void
-    detach()
-      noexcept  // strengthened
+    detach() noexcept  // strengthened
       {
         __MCF_ASSERT(this->_M_thr);  // must be joinable
 
@@ -860,16 +834,14 @@ class thread
 
     __MCF_CXX14(constexpr)
     id
-    get_id()
-      const noexcept
+    get_id() const noexcept
       {
         return id(this->_M_thr);
       }
 
     static
     unsigned
-    hardware_concurrency()
-      noexcept
+    hardware_concurrency() noexcept
       {
         return static_cast<unsigned>(::_MCF_get_processor_count());
       }
@@ -877,16 +849,14 @@ class thread
 
 inline
 void
-swap(thread& __lhs, thread& __rhs)
-  noexcept
+swap(thread& __lhs, thread& __rhs) noexcept
   {
     __lhs.swap(__rhs);
   }
 
 constexpr
 bool
-operator==(thread::id __x, thread::id __y)
-  noexcept
+operator==(thread::id __x, thread::id __y) noexcept
   {
     return __x._M_tid == __y._M_tid;
   }
@@ -895,8 +865,7 @@ operator==(thread::id __x, thread::id __y)
 
 constexpr
 ::std::strong_ordering
-operator<=>(thread::id __x, thread::id __y)
-  noexcept
+operator<=>(thread::id __x, thread::id __y) noexcept
   {
     return __x._M_tid <=> __y._M_tid;
   }
@@ -905,40 +874,35 @@ operator<=>(thread::id __x, thread::id __y)
 
 constexpr
 bool
-operator!=(thread::id __x, thread::id __y)
-  noexcept
+operator!=(thread::id __x, thread::id __y) noexcept
   {
     return __x._M_tid != __y._M_tid;
   }
 
 constexpr
 bool
-operator<(thread::id __x, thread::id __y)
-  noexcept
+operator<(thread::id __x, thread::id __y) noexcept
   {
     return __x._M_tid < __y._M_tid;
   }
 
 constexpr
 bool
-operator>(thread::id __x, thread::id __y)
-  noexcept
+operator>(thread::id __x, thread::id __y) noexcept
   {
     return __x._M_tid > __y._M_tid;
   }
 
 constexpr
 bool
-operator<=(thread::id __x, thread::id __y)
-  noexcept
+operator<=(thread::id __x, thread::id __y) noexcept
   {
     return __x._M_tid <= __y._M_tid;
   }
 
 constexpr
 bool
-operator>=(thread::id __x, thread::id __y)
-  noexcept
+operator>=(thread::id __x, thread::id __y) noexcept
   {
     return __x._M_tid >= __y._M_tid;
   }
@@ -957,8 +921,7 @@ namespace this_thread
   {
     inline
     thread::id
-    get_id()
-      noexcept
+    get_id() noexcept
       {
         thread::id __id;
         __id._M_tid = ::_MCF_thread_self_tid();
@@ -967,8 +930,7 @@ namespace this_thread
 
     inline
     void
-    yield()
-      noexcept  // strengthened
+    yield() noexcept  // strengthened
       {
         ::_MCF_yield();
       }
@@ -1028,28 +990,25 @@ class thread_specific_ptr
 
     __MCF_CXX14(constexpr)
     native_handle_type
-    native_handle()
-      noexcept
+    native_handle() noexcept
       {
         return this->_M_key;
       }
 
     pointer
-    get()
-      const noexcept
+    get() const noexcept
       {
         return static_cast<pointer>(::_MCF_tls_get(this->_M_key));
       }
 
-    explicit operator bool()
-      const noexcept
+    explicit operator
+    bool() const noexcept
       {
         return ::_MCF_tls_get(this->_M_key) != nullptr;
       }
 
     typename ::std::add_lvalue_reference<element_type>::type
-    operator*()
-      const noexcept
+    operator*() const noexcept
       {
         void* __ptr = ::_MCF_tls_get(this->_M_key);
         __MCF_ASSERT(__ptr);
@@ -1057,8 +1016,7 @@ class thread_specific_ptr
       }
 
     pointer
-    operator->()
-      const noexcept
+    operator->() const noexcept
       {
         void* __ptr = ::_MCF_tls_get(this->_M_key);
         __MCF_ASSERT(__ptr);
@@ -1079,8 +1037,7 @@ class thread_specific_ptr
       }
 
     pointer
-    release()
-      noexcept
+    release() noexcept
       {
         void* __ptr_old = nullptr;
         ::_MCF_tls_xset(this->_M_key, &__ptr_old, nullptr);
