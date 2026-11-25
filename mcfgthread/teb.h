@@ -29,8 +29,7 @@ __MCF_CXX(extern "C" {)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_PURE
 int8_t
-__MCF_teb_load_8(uintptr_t __offset)
-  __MCF_noexcept
+__MCF_teb_load_8(uintptr_t __offset) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -76,8 +75,7 @@ __MCF_teb_load_8(uintptr_t __offset)
  * @since 2.4  */
 __MCF_TEB_INLINE
 void
-__MCF_teb_store_8(uintptr_t __offset, int8_t __value)
-  __MCF_noexcept
+__MCF_teb_store_8(uintptr_t __offset, int8_t __value) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -118,8 +116,7 @@ __MCF_teb_store_8(uintptr_t __offset, int8_t __value)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_PURE
 int16_t
-__MCF_teb_load_16(uintptr_t __offset)
-  __MCF_noexcept
+__MCF_teb_load_16(uintptr_t __offset) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -165,8 +162,7 @@ __MCF_teb_load_16(uintptr_t __offset)
  * @since 2.4  */
 __MCF_TEB_INLINE
 void
-__MCF_teb_store_16(uintptr_t __offset, int16_t __value)
-  __MCF_noexcept
+__MCF_teb_store_16(uintptr_t __offset, int16_t __value) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -207,8 +203,7 @@ __MCF_teb_store_16(uintptr_t __offset, int16_t __value)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_PURE
 int32_t
-__MCF_teb_load_32(uintptr_t __offset)
-  __MCF_noexcept
+__MCF_teb_load_32(uintptr_t __offset) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -254,8 +249,7 @@ __MCF_teb_load_32(uintptr_t __offset)
  * @since 2.4  */
 __MCF_TEB_INLINE
 void
-__MCF_teb_store_32(uintptr_t __offset, int32_t __value)
-  __MCF_noexcept
+__MCF_teb_store_32(uintptr_t __offset, int32_t __value) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -296,8 +290,7 @@ __MCF_teb_store_32(uintptr_t __offset, int32_t __value)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_PURE
 intptr_t
-__MCF_teb_load_ptr(uintptr_t __offset)
-  __MCF_noexcept
+__MCF_teb_load_ptr(uintptr_t __offset) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -343,8 +336,7 @@ __MCF_teb_load_ptr(uintptr_t __offset)
  * @since 2.4  */
 __MCF_TEB_INLINE
 void
-__MCF_teb_store_ptr(uintptr_t __offset, intptr_t __value)
-  __MCF_noexcept
+__MCF_teb_store_ptr(uintptr_t __offset, intptr_t __value) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM
 #  if defined __clang__
@@ -383,8 +375,7 @@ __MCF_teb_store_ptr(uintptr_t __offset, intptr_t __value)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_CONST
 void*
-__MCF_peb(void)
-  __MCF_noexcept
+__MCF_peb(void) __MCF_noexcept
   {
     /* `TePeb`; WDK: ksamd64.inc, ksarm64.h, ks386.inc  */
     return (void*) __MCF_teb_load_ptr(__MCF_64_32(0x60, 0x30));
@@ -396,8 +387,7 @@ __MCF_peb(void)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_CONST
 void*
-__MCF_teb(void)
-  __MCF_noexcept
+__MCF_teb(void) __MCF_noexcept
   {
 #if defined __MCF_M_X8664_ASM && defined __FSGSBASE__
     return (void*) __builtin_ia32_rdgsbase64();
@@ -418,8 +408,7 @@ __MCF_teb(void)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_CONST
 int32_t
-__MCF_pid(void)
-  __MCF_noexcept
+__MCF_pid(void) __MCF_noexcept
   {
     /* `TeClientId`; WDK: ksamd64.inc, ksarm64.h, ks386.inc  */
     return __MCF_teb_load_32(__MCF_64_32(0x40, 0x20));
@@ -434,8 +423,7 @@ __MCF_pid(void)
  * @since 2.4  */
 __MCF_TEB_INLINE __MCF_FN_CONST
 int32_t
-__MCF_tid(void)
-  __MCF_noexcept
+__MCF_tid(void) __MCF_noexcept
   {
     /* `TeClientId`; WDK: ksamd64.inc, ksarm64.h, ks386.inc  */
     return __MCF_teb_load_32(__MCF_64_32(0x48, 0x24));

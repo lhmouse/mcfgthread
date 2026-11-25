@@ -50,8 +50,7 @@ struct __MCF_sem
  * @since 1.0  */
 __MCF_SEM_INLINE
 int
-_MCF_sem_init(_MCF_sem* __sem, intptr_t __value_init)
-  __MCF_noexcept;
+_MCF_sem_init(_MCF_sem* __sem, intptr_t __value_init) __MCF_noexcept;
 
 /** Gets the current value of a semaphore.
  *
@@ -63,8 +62,7 @@ _MCF_sem_init(_MCF_sem* __sem, intptr_t __value_init)
  * @since 1.0  */
 __MCF_SEM_INLINE
 intptr_t
-_MCF_sem_get(const _MCF_sem* __sem)
-  __MCF_noexcept;
+_MCF_sem_get(const _MCF_sem* __sem) __MCF_noexcept;
 
 /** Decrements the value of a semaphore.
  *
@@ -83,8 +81,7 @@ _MCF_sem_get(const _MCF_sem* __sem)
  * @since 1.0  */
 __MCF_SEM_IMPORT
 int
-_MCF_sem_wait(_MCF_sem* __sem, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_sem_wait(_MCF_sem* __sem, const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Increases the value of a semaphore and wakes up some threads.
  *
@@ -96,8 +93,7 @@ _MCF_sem_wait(_MCF_sem* __sem, const int64_t* __timeout_opt)
  * @since 1.0  */
 __MCF_SEM_IMPORT
 int
-_MCF_sem_signal_some(_MCF_sem* __sem, intptr_t __value_add)
-  __MCF_noexcept;
+_MCF_sem_signal_some(_MCF_sem* __sem, intptr_t __value_add) __MCF_noexcept;
 
 /** Increments the value of a semaphore and wakes up a thread.
  *
@@ -109,8 +105,7 @@ _MCF_sem_signal_some(_MCF_sem* __sem, intptr_t __value_add)
  * @since 1.0  */
 __MCF_SEM_INLINE
 int
-_MCF_sem_signal(_MCF_sem* __sem)
-  __MCF_noexcept;
+_MCF_sem_signal(_MCF_sem* __sem) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -120,8 +115,7 @@ _MCF_sem_signal(_MCF_sem* __sem)
  * this file.  */
 __MCF_SEM_INLINE
 int
-_MCF_sem_init(_MCF_sem* __sem, intptr_t __value_init)
-  __MCF_noexcept
+_MCF_sem_init(_MCF_sem* __sem, intptr_t __value_init) __MCF_noexcept
   {
     if((__value_init < 0) || (__value_init > _MCF_SEM_VALUE_MAX))
       return -1;
@@ -135,8 +129,7 @@ _MCF_sem_init(_MCF_sem* __sem, intptr_t __value_init)
 
 __MCF_SEM_INLINE
 intptr_t
-_MCF_sem_get(const _MCF_sem* __sem)
-  __MCF_noexcept
+_MCF_sem_get(const _MCF_sem* __sem) __MCF_noexcept
   {
     _MCF_sem __temp;
     _MCF_atomic_load_pptr_rlx(&__temp, __sem);
@@ -145,8 +138,7 @@ _MCF_sem_get(const _MCF_sem* __sem)
 
 __MCF_SEM_INLINE
 int
-_MCF_sem_signal(_MCF_sem* __sem)
-  __MCF_noexcept
+_MCF_sem_signal(_MCF_sem* __sem) __MCF_noexcept
   {
     return _MCF_sem_signal_some(__sem, 1);
   }

@@ -87,9 +87,9 @@ enum __MCF_thread_priority __MCF_CXX11_OR_C23(: int)
  * @since 2.5  */
 __MCF_THREAD_IMPORT
 _MCF_thread*
-_MCF_thread_p_new(_MCF_thread** __thrdp_opt, size_t __stack_size, _MCF_thread_procedure* __proc,
-                  size_t __data_alignment, const void* __data_opt, size_t __data_size)
-  __MCF_noexcept;
+_MCF_thread_p_new(_MCF_thread** __thrdp_opt, size_t __stack_size,
+      _MCF_thread_procedure* __proc, size_t __data_alignment, const void* __data_opt,
+      size_t __data_size) __MCF_noexcept;
 
 /** Creates a thread.
  *
@@ -116,8 +116,7 @@ _MCF_thread_p_new(_MCF_thread** __thrdp_opt, size_t __stack_size, _MCF_thread_pr
 __MCF_THREAD_INLINE
 _MCF_thread*
 _MCF_thread_new_aligned(_MCF_thread_procedure* __proc, size_t __data_alignment,
-                        const void* __data_opt, size_t __data_size)
-  __MCF_noexcept;
+      const void* __data_opt, size_t __data_size) __MCF_noexcept;
 
 /** Creates a thread.
  *
@@ -141,7 +140,7 @@ _MCF_thread_new_aligned(_MCF_thread_procedure* __proc, size_t __data_alignment,
 __MCF_THREAD_INLINE
 _MCF_thread*
 _MCF_thread_new(_MCF_thread_procedure* __proc, const void* __data_opt, size_t __data_size)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Attaches a thread that was not created by `_MCF_thread_new()`.
  *
@@ -161,8 +160,7 @@ _MCF_thread_new(_MCF_thread_procedure* __proc, const void* __data_opt, size_t __
  * @since 1.5  */
 __MCF_THREAD_IMPORT
 _MCF_thread*
-__MCF_thread_attach_foreign(_MCF_thread* __thrd)
-  __MCF_noexcept;
+__MCF_thread_attach_foreign(_MCF_thread* __thrd) __MCF_noexcept;
 
 /** Gets a pointer to user-defined data of a thread.
  *
@@ -173,8 +171,7 @@ __MCF_thread_attach_foreign(_MCF_thread* __thrd)
  * @since 1.0  */
 __MCF_THREAD_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 __MCF_CXX(const) void*
-_MCF_thread_get_data(const _MCF_thread* __thrd)
-  __MCF_noexcept;
+_MCF_thread_get_data(const _MCF_thread* __thrd) __MCF_noexcept;
 
 /** Gets the reference count of a thread.
  *
@@ -183,8 +180,7 @@ _MCF_thread_get_data(const _MCF_thread* __thrd)
  * @since 1.4  */
 __MCF_THREAD_INLINE __MCF_FN_PURE
 int32_t
-_MCF_thread_get_ref(const _MCF_thread* __thrd)
-  __MCF_noexcept;
+_MCF_thread_get_ref(const _MCF_thread* __thrd) __MCF_noexcept;
 
 /** Increments the reference count of a thread.
  *
@@ -193,8 +189,7 @@ _MCF_thread_get_ref(const _MCF_thread* __thrd)
  * @since 1.0  */
 __MCF_THREAD_INLINE
 void
-_MCF_thread_add_ref(_MCF_thread* __thrd)
-  __MCF_noexcept;
+_MCF_thread_add_ref(_MCF_thread* __thrd) __MCF_noexcept;
 
 /** Decrements the reference count of a thread, and if it is reduced to zero,
  * deallocates the thread control structure.
@@ -204,8 +199,7 @@ _MCF_thread_add_ref(_MCF_thread* __thrd)
  * @since 1.0  */
 __MCF_THREAD_IMPORT
 void
-_MCF_thread_drop_ref_nonnull(_MCF_thread* __thrd)
-  __MCF_noexcept;
+_MCF_thread_drop_ref_nonnull(_MCF_thread* __thrd) __MCF_noexcept;
 
 /** Decrements the reference count of a thread, and if it is reduced to zero,
  * deallocates the thread control structure.
@@ -217,8 +211,7 @@ _MCF_thread_drop_ref_nonnull(_MCF_thread* __thrd)
  * @since 1.0  */
 __MCF_THREAD_INLINE
 void
-_MCF_thread_drop_ref(_MCF_thread* __thrd_opt)
-  __MCF_noexcept;
+_MCF_thread_drop_ref(_MCF_thread* __thrd_opt) __MCF_noexcept;
 
 /** Gets the identifier of a thread.
  *
@@ -227,8 +220,7 @@ _MCF_thread_drop_ref(_MCF_thread* __thrd_opt)
  * @since 1.0  */
 __MCF_THREAD_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 uint32_t
-_MCF_thread_get_tid(const _MCF_thread* __thrd)
-  __MCF_noexcept;
+_MCF_thread_get_tid(const _MCF_thread* __thrd) __MCF_noexcept;
 
 /** Gets the handle of a thread.
  *
@@ -239,8 +231,7 @@ _MCF_thread_get_tid(const _MCF_thread* __thrd)
  * @since 1.0  */
 __MCF_THREAD_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 __MCF_HANDLE
-_MCF_thread_get_handle(const _MCF_thread* __thrd)
-  __MCF_noexcept;
+_MCF_thread_get_handle(const _MCF_thread* __thrd) __MCF_noexcept;
 
 /** Terminates the current thread.
  *
@@ -252,8 +243,7 @@ _MCF_thread_get_handle(const _MCF_thread* __thrd)
  * @since 1.0  */
 __MCF_THREAD_IMPORT __MCF_NEVER_RETURN
 void
-_MCF_thread_exit(void)
-  __MCF_noexcept;
+_MCF_thread_exit(void) __MCF_noexcept;
 
 /** Waits for a thread to terminate.
  *
@@ -272,7 +262,7 @@ _MCF_thread_exit(void)
 __MCF_THREAD_IMPORT
 int
 _MCF_thread_wait(const _MCF_thread* __thrd_opt, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the priority of a thread.
  *
@@ -283,8 +273,7 @@ _MCF_thread_wait(const _MCF_thread* __thrd_opt, const int64_t* __timeout_opt)
  * @since 1.3  */
 __MCF_THREAD_IMPORT
 _MCF_thread_priority
-_MCF_thread_get_priority(const _MCF_thread* __thrd_opt)
-  __MCF_noexcept;
+_MCF_thread_get_priority(const _MCF_thread* __thrd_opt) __MCF_noexcept;
 
 /** Sets the priority of a thread.
  *
@@ -299,7 +288,7 @@ _MCF_thread_get_priority(const _MCF_thread* __thrd_opt)
 __MCF_THREAD_IMPORT
 int
 _MCF_thread_set_priority(_MCF_thread* __thrd_opt, _MCF_thread_priority __priority)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets a non-owning pointer to the control structure of the current thread.
  *
@@ -315,8 +304,7 @@ _MCF_thread_set_priority(_MCF_thread* __thrd_opt, _MCF_thread_priority __priorit
  * @since 1.0  */
 __MCF_THREAD_IMPORT __MCF_FN_CONST
 _MCF_thread*
-_MCF_thread_self(void)
-  __MCF_noexcept;
+_MCF_thread_self(void) __MCF_noexcept;
 
 /** Gets the identifier of the current thread.
  *
@@ -326,8 +314,7 @@ _MCF_thread_self(void)
  * @since 1.0  */
 __MCF_THREAD_INLINE __MCF_FN_CONST
 uint32_t
-_MCF_thread_self_tid(void)
-  __MCF_noexcept;
+_MCF_thread_self_tid(void) __MCF_noexcept;
 
 /** Gives up the current time slice to other threads.
  *
@@ -335,8 +322,7 @@ _MCF_thread_self_tid(void)
  * @since 1.0  */
 __MCF_THREAD_IMPORT
 void
-_MCF_yield(void)
-  __MCF_noexcept;
+_MCF_yield(void) __MCF_noexcept;
 
 /** Suspends the calling thread for a given amount of time.
  *
@@ -353,8 +339,7 @@ _MCF_yield(void)
  * @since 1.0  */
 __MCF_THREAD_IMPORT
 int
-_MCF_sleep(const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_sleep(const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Suspends the calling thread for a given amount of time.
  *
@@ -370,8 +355,7 @@ _MCF_sleep(const int64_t* __timeout_opt)
  * @since 1.3  */
 __MCF_THREAD_IMPORT
 void
-_MCF_sleep_noninterruptible(const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_sleep_noninterruptible(const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Gets a thread-local value.
  *
@@ -384,8 +368,7 @@ _MCF_sleep_noninterruptible(const int64_t* __timeout_opt)
  * @since 1.0  */
 __MCF_THREAD_INLINE __MCF_FN_PURE
 void*
-_MCF_tls_get(const _MCF_tls_key* __key)
-  __MCF_noexcept;
+_MCF_tls_get(const _MCF_tls_key* __key) __MCF_noexcept;
 
 /** Sets a thread-local value and returns its old value.
  *
@@ -401,7 +384,7 @@ _MCF_tls_get(const _MCF_tls_key* __key)
 __MCF_THREAD_INLINE
 int
 _MCF_tls_xset(_MCF_tls_key* __key, void** __old_value_opt, const void* __value_opt)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Sets a thread-local value.
  *
@@ -414,8 +397,7 @@ _MCF_tls_xset(_MCF_tls_key* __key, void** __old_value_opt, const void* __value_o
  * @since 1.0  */
 __MCF_THREAD_INLINE
 int
-_MCF_tls_set(_MCF_tls_key* __key, const void* __value_opt)
-  __MCF_noexcept;
+_MCF_tls_set(_MCF_tls_key* __key, const void* __value_opt) __MCF_noexcept;
 
 /** Gets the affinity of a thread.
  *
@@ -431,7 +413,7 @@ _MCF_tls_set(_MCF_tls_key* __key, const void* __value_opt)
 __MCF_THREAD_IMPORT
 int
 _MCF_thread_get_affinity(const _MCF_thread* __thrd_opt, _MCF_cpu_collection* __coll)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Sets the affinity of a thread.
  *
@@ -448,7 +430,7 @@ _MCF_thread_get_affinity(const _MCF_thread* __thrd_opt, _MCF_cpu_collection* __c
 __MCF_THREAD_IMPORT
 int
 _MCF_thread_set_affinity(_MCF_thread* __thrd_opt, const _MCF_cpu_collection* __coll)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the accumulative time of execution of a thread.
  *
@@ -464,7 +446,7 @@ _MCF_thread_set_affinity(_MCF_thread* __thrd_opt, const _MCF_cpu_collection* __c
 __MCF_THREAD_IMPORT
 int
 _MCF_thread_get_cpu_time(const _MCF_thread* __thrd_opt, _MCF_cpu_time* __tp)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -475,8 +457,7 @@ _MCF_thread_get_cpu_time(const _MCF_thread* __thrd_opt, _MCF_cpu_time* __tp)
 __MCF_THREAD_INLINE
 _MCF_thread*
 _MCF_thread_new_aligned(_MCF_thread_procedure* __proc, size_t __data_alignment,
-                        const void* __data_opt, size_t __data_size)
-  __MCF_noexcept
+      const void* __data_opt, size_t __data_size) __MCF_noexcept
   {
     return _MCF_thread_p_new(__MCF_nullptr, 0, __proc, __data_alignment, __data_opt, __data_size);
   }
@@ -484,15 +465,14 @@ _MCF_thread_new_aligned(_MCF_thread_procedure* __proc, size_t __data_alignment,
 __MCF_THREAD_INLINE
 _MCF_thread*
 _MCF_thread_new(_MCF_thread_procedure* __proc, const void* __data_opt, size_t __data_size)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     return _MCF_thread_p_new(__MCF_nullptr, 0, __proc, 0, __data_opt, __data_size);
   }
 
 __MCF_THREAD_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 __MCF_CXX(const) void*
-_MCF_thread_get_data(const _MCF_thread* __thrd)
-  __MCF_noexcept
+_MCF_thread_get_data(const _MCF_thread* __thrd) __MCF_noexcept
   {
     return __thrd->__data_opt;
   }
@@ -500,8 +480,7 @@ _MCF_thread_get_data(const _MCF_thread* __thrd)
 #ifdef __cplusplus
 extern "C++" inline __MCF_CXX14(constexpr) __MCF_FN_PURE
 void*
-_MCF_thread_get_data(_MCF_thread* __thrd)
-  __MCF_noexcept
+_MCF_thread_get_data(_MCF_thread* __thrd) __MCF_noexcept
   {
     return __thrd->__data_opt;
   }
@@ -509,16 +488,14 @@ _MCF_thread_get_data(_MCF_thread* __thrd)
 
 __MCF_THREAD_INLINE __MCF_FN_PURE
 int32_t
-_MCF_thread_get_ref(const _MCF_thread* __thrd)
-  __MCF_noexcept
+_MCF_thread_get_ref(const _MCF_thread* __thrd) __MCF_noexcept
   {
     return _MCF_atomic_load_32_rlx(__thrd->__nref);
   }
 
 __MCF_THREAD_INLINE
 void
-_MCF_thread_add_ref(_MCF_thread* __thrd)
-  __MCF_noexcept
+_MCF_thread_add_ref(_MCF_thread* __thrd) __MCF_noexcept
   {
     int32_t __old_ref = _MCF_atomic_xadd_32_rlx(__thrd->__nref, 1);
     __MCF_ASSERT(__old_ref < 0x7FFFFFFF);
@@ -527,8 +504,7 @@ _MCF_thread_add_ref(_MCF_thread* __thrd)
 
 __MCF_THREAD_INLINE
 void
-_MCF_thread_drop_ref(_MCF_thread* __thrd_opt)
-  __MCF_noexcept
+_MCF_thread_drop_ref(_MCF_thread* __thrd_opt) __MCF_noexcept
   {
     if(__thrd_opt)
       _MCF_thread_drop_ref_nonnull(__thrd_opt);
@@ -536,32 +512,28 @@ _MCF_thread_drop_ref(_MCF_thread* __thrd_opt)
 
 __MCF_THREAD_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 uint32_t
-_MCF_thread_get_tid(const _MCF_thread* __thrd)
-  __MCF_noexcept
+_MCF_thread_get_tid(const _MCF_thread* __thrd) __MCF_noexcept
   {
     return (uint32_t) __thrd->__tid;
   }
 
 __MCF_THREAD_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 __MCF_HANDLE
-_MCF_thread_get_handle(const _MCF_thread* __thrd)
-  __MCF_noexcept
+_MCF_thread_get_handle(const _MCF_thread* __thrd) __MCF_noexcept
   {
     return __thrd->__handle;
   }
 
 __MCF_THREAD_INLINE __MCF_FN_CONST
 uint32_t
-_MCF_thread_self_tid(void)
-  __MCF_noexcept
+_MCF_thread_self_tid(void) __MCF_noexcept
   {
     return (uint32_t) __MCF_tid();
   }
 
 __MCF_THREAD_INLINE __MCF_FN_PURE
 void*
-_MCF_tls_get(const _MCF_tls_key* __key)
-  __MCF_noexcept
+_MCF_tls_get(const _MCF_tls_key* __key) __MCF_noexcept
   {
     return __MCF_tls_table_get(_MCF_thread_self()->__tls_table, __key);
   }
@@ -569,7 +541,7 @@ _MCF_tls_get(const _MCF_tls_key* __key)
 __MCF_THREAD_INLINE
 int
 _MCF_tls_xset(_MCF_tls_key* __key, void** __old_value_opt, const void* __value_opt)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     return __MCF_tls_table_xset(_MCF_thread_self()->__tls_table, __key,
                                 __old_value_opt, __value_opt);
@@ -577,8 +549,7 @@ _MCF_tls_xset(_MCF_tls_key* __key, void** __old_value_opt, const void* __value_o
 
 __MCF_THREAD_INLINE
 int
-_MCF_tls_set(_MCF_tls_key* __key, const void* __value_opt)
-  __MCF_noexcept
+_MCF_tls_set(_MCF_tls_key* __key, const void* __value_opt) __MCF_noexcept
   {
     return __MCF_tls_table_xset(_MCF_thread_self()->__tls_table, __key,
                                 __MCF_nullptr, __value_opt);

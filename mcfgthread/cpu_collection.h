@@ -54,8 +54,7 @@ struct __MCF_cpu_collection
  * @since 2.5  */
 __MCF_CPU_COLLECTION_IMPORT
 _MCF_cpu_collection*
-_MCF_cpu_collection_new(void)
-  __MCF_noexcept;
+_MCF_cpu_collection_new(void) __MCF_noexcept;
 
 /** Allocates a copy of an existing CPU collection.
  *
@@ -68,8 +67,7 @@ _MCF_cpu_collection_new(void)
  * @since 2.5  */
 __MCF_CPU_COLLECTION_IMPORT
 _MCF_cpu_collection*
-_MCF_cpu_collection_new_copy(const _MCF_cpu_collection* __src)
-  __MCF_noexcept;
+_MCF_cpu_collection_new_copy(const _MCF_cpu_collection* __src) __MCF_noexcept;
 
 /** Gets the reference count of a CPU collection.
  *
@@ -78,8 +76,7 @@ _MCF_cpu_collection_new_copy(const _MCF_cpu_collection* __src)
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 int32_t
-_MCF_cpu_collection_get_ref(const _MCF_cpu_collection* __coll)
-  __MCF_noexcept;
+_MCF_cpu_collection_get_ref(const _MCF_cpu_collection* __coll) __MCF_noexcept;
 
 /** Increments the reference count of a CPU collection.
  *
@@ -88,8 +85,7 @@ _MCF_cpu_collection_get_ref(const _MCF_cpu_collection* __coll)
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE
 void
-_MCF_cpu_collection_add_ref(_MCF_cpu_collection* __coll)
-  __MCF_noexcept;
+_MCF_cpu_collection_add_ref(_MCF_cpu_collection* __coll) __MCF_noexcept;
 
 /** Decrements the reference count of a CPU collection, and if it is reduced to
  * zero, deallocates the CPU collection.
@@ -99,8 +95,7 @@ _MCF_cpu_collection_add_ref(_MCF_cpu_collection* __coll)
  * @since 2.5  */
 __MCF_CPU_COLLECTION_IMPORT
 void
-_MCF_cpu_collection_drop_ref_nonnull(_MCF_cpu_collection* __coll)
-  __MCF_noexcept;
+_MCF_cpu_collection_drop_ref_nonnull(_MCF_cpu_collection* __coll) __MCF_noexcept;
 
 /** Decrements the reference count of a CPU collection, and if it is reduced to
  * zero, deallocates the CPU collection.
@@ -112,8 +107,7 @@ _MCF_cpu_collection_drop_ref_nonnull(_MCF_cpu_collection* __coll)
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE
 void
-_MCF_cpu_collection_drop_ref(_MCF_cpu_collection* __coll_opt)
-  __MCF_noexcept;
+_MCF_cpu_collection_drop_ref(_MCF_cpu_collection* __coll_opt) __MCF_noexcept;
 
 /** Gets the number of CPUs in a collection.
  *
@@ -122,8 +116,7 @@ _MCF_cpu_collection_drop_ref(_MCF_cpu_collection* __coll_opt)
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_size(const _MCF_cpu_collection* __coll)
-  __MCF_noexcept;
+_MCF_cpu_collection_get_size(const _MCF_cpu_collection* __coll) __MCF_noexcept;
 
 /** Gets the identifier of the CPU at `index` in the collection.
  *
@@ -134,7 +127,7 @@ _MCF_cpu_collection_get_size(const _MCF_cpu_collection* __coll)
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_id_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the processor group of the CPU at `index` in the collection.
  *
@@ -144,8 +137,8 @@ _MCF_cpu_collection_get_id_by_index(const _MCF_cpu_collection* __coll, uint32_t 
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_group_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept;
+_MCF_cpu_collection_get_group_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept;
 
 /** Gets the physical core identifier of the CPU at `index` in the collection.
  *
@@ -158,7 +151,7 @@ _MCF_cpu_collection_get_group_by_index(const _MCF_cpu_collection* __coll, uint32
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_core_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the efficiency class of the CPU at `index` in the collection.
  *
@@ -172,8 +165,8 @@ _MCF_cpu_collection_get_core_by_index(const _MCF_cpu_collection* __coll, uint32_
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_efficiency_class_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept;
+_MCF_cpu_collection_get_efficiency_class_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept;
 
 /** Gets the scheduling class of the CPU at `index` in the collection.
  *
@@ -185,8 +178,8 @@ _MCF_cpu_collection_get_efficiency_class_by_index(const _MCF_cpu_collection* __c
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_scheduling_class_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept;
+_MCF_cpu_collection_get_scheduling_class_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept;
 
 /** Gets the selection state of the CPU at `index` in the collection.
  *
@@ -196,8 +189,8 @@ _MCF_cpu_collection_get_scheduling_class_by_index(const _MCF_cpu_collection* __c
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 bool
-_MCF_cpu_collection_get_selection_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept;
+_MCF_cpu_collection_get_selection_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept;
 
 /** Selects or deselects the CPU at `index` in the collection.
  *
@@ -209,9 +202,8 @@ _MCF_cpu_collection_get_selection_by_index(const _MCF_cpu_collection* __coll, ui
  * @since 2.5  */
 __MCF_CPU_COLLECTION_INLINE
 bool
-_MCF_cpu_collection_set_selection_by_index(_MCF_cpu_collection* __coll, uint32_t __index,
-                                           bool __selected)
-  __MCF_noexcept;
+_MCF_cpu_collection_set_selection_by_index(_MCF_cpu_collection* __coll,
+      uint32_t __index, bool __selected) __MCF_noexcept;
 
 /** Selects or deselects all CPUs in the collection.
  *
@@ -223,7 +215,7 @@ _MCF_cpu_collection_set_selection_by_index(_MCF_cpu_collection* __coll, uint32_t
 __MCF_CPU_COLLECTION_INLINE
 void
 _MCF_cpu_collection_set_all_selections(_MCF_cpu_collection* __coll, bool __selected)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Finds a CPU by its identifier in the collection.
  *
@@ -234,8 +226,7 @@ _MCF_cpu_collection_set_all_selections(_MCF_cpu_collection* __coll, bool __selec
  * @since 2.5  */
 __MCF_CPU_COLLECTION_IMPORT __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_find(const _MCF_cpu_collection* __coll, uint32_t __id)
-  __MCF_noexcept;
+_MCF_cpu_collection_find(const _MCF_cpu_collection* __coll, uint32_t __id) __MCF_noexcept;
 
 /** Gets the processor group of a CPU by its identifier in the collection.
  *
@@ -247,7 +238,7 @@ _MCF_cpu_collection_find(const _MCF_cpu_collection* __coll, uint32_t __id)
 __MCF_CPU_COLLECTION_IMPORT __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_group(const _MCF_cpu_collection* __coll, uint32_t __id)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the physical core identifier of a CPU by its identifier in the
  * collection.
@@ -262,7 +253,7 @@ _MCF_cpu_collection_get_group(const _MCF_cpu_collection* __coll, uint32_t __id)
 __MCF_CPU_COLLECTION_IMPORT __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_core(const _MCF_cpu_collection* __coll, uint32_t __id)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the efficiency class of a CPU by its identifier in the collection.
  *
@@ -278,7 +269,7 @@ _MCF_cpu_collection_get_core(const _MCF_cpu_collection* __coll, uint32_t __id)
 __MCF_CPU_COLLECTION_IMPORT __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_efficiency_class(const _MCF_cpu_collection* __coll, uint32_t __id)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the scheduling class of a CPU by its identifier in the collection.
  *
@@ -292,7 +283,7 @@ _MCF_cpu_collection_get_efficiency_class(const _MCF_cpu_collection* __coll, uint
 __MCF_CPU_COLLECTION_IMPORT __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_scheduling_class(const _MCF_cpu_collection* __coll, uint32_t __id)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Gets the selection state of a CPU by its identifier in the collection.
  *
@@ -303,7 +294,7 @@ _MCF_cpu_collection_get_scheduling_class(const _MCF_cpu_collection* __coll, uint
 __MCF_CPU_COLLECTION_IMPORT __MCF_FN_PURE
 bool
 _MCF_cpu_collection_get_selection(const _MCF_cpu_collection* __coll, uint32_t __id)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Selects or deselects a CPU by its identifier in the collection.
  *
@@ -317,8 +308,8 @@ _MCF_cpu_collection_get_selection(const _MCF_cpu_collection* __coll, uint32_t __
  * @since 2.5  */
 __MCF_CPU_COLLECTION_IMPORT
 int
-_MCF_cpu_collection_set_selection(_MCF_cpu_collection* __coll, uint32_t __id, bool __selected)
-  __MCF_noexcept;
+_MCF_cpu_collection_set_selection(_MCF_cpu_collection* __coll,
+      uint32_t __id, bool __selected) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -328,16 +319,14 @@ _MCF_cpu_collection_set_selection(_MCF_cpu_collection* __coll, uint32_t __id, bo
  * this file.  */
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 int32_t
-_MCF_cpu_collection_get_ref(const _MCF_cpu_collection* __coll)
-  __MCF_noexcept
+_MCF_cpu_collection_get_ref(const _MCF_cpu_collection* __coll) __MCF_noexcept
   {
     return _MCF_atomic_load_32_rlx(__coll->__nref);
   }
 
 __MCF_CPU_COLLECTION_INLINE
 void
-_MCF_cpu_collection_add_ref(_MCF_cpu_collection* __coll)
-  __MCF_noexcept
+_MCF_cpu_collection_add_ref(_MCF_cpu_collection* __coll) __MCF_noexcept
   {
     int32_t __old_ref = _MCF_atomic_xadd_32_rlx(__coll->__nref, 1);
     __MCF_ASSERT(__old_ref < 0x7FFFFFFF);
@@ -346,8 +335,7 @@ _MCF_cpu_collection_add_ref(_MCF_cpu_collection* __coll)
 
 __MCF_CPU_COLLECTION_INLINE
 void
-_MCF_cpu_collection_drop_ref(_MCF_cpu_collection* __coll_opt)
-  __MCF_noexcept
+_MCF_cpu_collection_drop_ref(_MCF_cpu_collection* __coll_opt) __MCF_noexcept
   {
     if(__coll_opt)
       _MCF_cpu_collection_drop_ref_nonnull(__coll_opt);
@@ -355,8 +343,7 @@ _MCF_cpu_collection_drop_ref(_MCF_cpu_collection* __coll_opt)
 
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_size(const _MCF_cpu_collection* __coll)
-  __MCF_noexcept
+_MCF_cpu_collection_get_size(const _MCF_cpu_collection* __coll) __MCF_noexcept
   {
     return __coll->__size;
   }
@@ -364,7 +351,7 @@ _MCF_cpu_collection_get_size(const _MCF_cpu_collection* __coll)
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_id_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     __MCF_ASSERT(__index < __coll->__size);
     return __coll->__data[__index].__id;
@@ -372,8 +359,8 @@ _MCF_cpu_collection_get_id_by_index(const _MCF_cpu_collection* __coll, uint32_t 
 
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_group_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept
+_MCF_cpu_collection_get_group_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept
   {
     __MCF_ASSERT(__index < __coll->__size);
     return __coll->__data[__index].__group;
@@ -382,7 +369,7 @@ _MCF_cpu_collection_get_group_by_index(const _MCF_cpu_collection* __coll, uint32
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
 _MCF_cpu_collection_get_core_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     __MCF_ASSERT(__index < __coll->__size);
     return __coll->__data[__index].__group * 256U + __coll->__data[__index].__core_idx;
@@ -390,8 +377,8 @@ _MCF_cpu_collection_get_core_by_index(const _MCF_cpu_collection* __coll, uint32_
 
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_efficiency_class_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept
+_MCF_cpu_collection_get_efficiency_class_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept
   {
     __MCF_ASSERT(__index < __coll->__size);
     return __coll->__data[__index].__effic_cls;
@@ -399,8 +386,8 @@ _MCF_cpu_collection_get_efficiency_class_by_index(const _MCF_cpu_collection* __c
 
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 uint32_t
-_MCF_cpu_collection_get_scheduling_class_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept
+_MCF_cpu_collection_get_scheduling_class_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept
   {
     __MCF_ASSERT(__index < __coll->__size);
     return __coll->__data[__index].__sched_cls;
@@ -408,8 +395,8 @@ _MCF_cpu_collection_get_scheduling_class_by_index(const _MCF_cpu_collection* __c
 
 __MCF_CPU_COLLECTION_INLINE __MCF_FN_PURE
 bool
-_MCF_cpu_collection_get_selection_by_index(const _MCF_cpu_collection* __coll, uint32_t __index)
-  __MCF_noexcept
+_MCF_cpu_collection_get_selection_by_index(const _MCF_cpu_collection* __coll,
+      uint32_t __index) __MCF_noexcept
   {
     __MCF_ASSERT(__index < __coll->__size);
     return __coll->__data[__index].__selected;
@@ -417,9 +404,8 @@ _MCF_cpu_collection_get_selection_by_index(const _MCF_cpu_collection* __coll, ui
 
 __MCF_CPU_COLLECTION_INLINE
 bool
-_MCF_cpu_collection_set_selection_by_index(_MCF_cpu_collection* __coll, uint32_t __index,
-                                           bool __selected)
-  __MCF_noexcept
+_MCF_cpu_collection_set_selection_by_index(_MCF_cpu_collection* __coll,
+      uint32_t __index, bool __selected) __MCF_noexcept
   {
     bool __old_selected;
     __MCF_ASSERT(__index < __coll->__size);
@@ -431,7 +417,7 @@ _MCF_cpu_collection_set_selection_by_index(_MCF_cpu_collection* __coll, uint32_t
 __MCF_CPU_COLLECTION_INLINE
 void
 _MCF_cpu_collection_set_all_selections(_MCF_cpu_collection* __coll, bool __selected)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     uint32_t __index;
     for(__index = 0;  __index < __coll->__size;  __index ++)

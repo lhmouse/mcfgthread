@@ -33,8 +33,7 @@ struct __MCF_cond
  * @since 1.0  */
 __MCF_COND_INLINE
 void
-_MCF_cond_init(_MCF_cond* __cnd)
-  __MCF_noexcept;
+_MCF_cond_init(_MCF_cond* __cnd) __MCF_noexcept;
 
 /** Suspends the current thread on a condition variable.
  *
@@ -65,9 +64,8 @@ _MCF_cond_init(_MCF_cond* __cnd)
 __MCF_COND_IMPORT
 int
 _MCF_cond_wait(_MCF_cond* __cnd, _MCF_cond_unlock_callback* __unlock_opt,
-               _MCF_cond_relock_callback* __relock_opt, intptr_t __lock_arg,
-               const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      _MCF_cond_relock_callback* __relock_opt, intptr_t __lock_arg,
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Wakes up some threads that are sleeping on this condition variable.
  *
@@ -77,8 +75,7 @@ _MCF_cond_wait(_MCF_cond* __cnd, _MCF_cond_unlock_callback* __unlock_opt,
  * @since 1.0  */
 __MCF_COND_IMPORT
 size_t
-_MCF_cond_signal_some_slow(_MCF_cond* __cnd, size_t __limit)
-  __MCF_noexcept;
+_MCF_cond_signal_some_slow(_MCF_cond* __cnd, size_t __limit) __MCF_noexcept;
 
 /** Wakes up some threads that are sleeping on this condition variable.
  *
@@ -91,8 +88,7 @@ _MCF_cond_signal_some_slow(_MCF_cond* __cnd, size_t __limit)
  * @since 1.0  */
 __MCF_COND_INLINE
 size_t
-_MCF_cond_signal_some(_MCF_cond* __cnd, size_t __limit)
-  __MCF_noexcept;
+_MCF_cond_signal_some(_MCF_cond* __cnd, size_t __limit) __MCF_noexcept;
 
 /** Wakes up one thread that is sleeping on this condition variable.
  *
@@ -103,8 +99,7 @@ _MCF_cond_signal_some(_MCF_cond* __cnd, size_t __limit)
  * @since 1.0  */
 __MCF_COND_INLINE
 size_t
-_MCF_cond_signal(_MCF_cond* __cnd)
-  __MCF_noexcept;
+_MCF_cond_signal(_MCF_cond* __cnd) __MCF_noexcept;
 
 /** Wakes up all threads that are sleeping on this condition variable.
  *
@@ -115,8 +110,7 @@ _MCF_cond_signal(_MCF_cond* __cnd)
  * @since 1.0  */
 __MCF_COND_INLINE
 size_t
-_MCF_cond_signal_all(_MCF_cond* __cnd)
-  __MCF_noexcept;
+_MCF_cond_signal_all(_MCF_cond* __cnd) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -126,8 +120,7 @@ _MCF_cond_signal_all(_MCF_cond* __cnd)
  * this file.  */
 __MCF_COND_INLINE
 void
-_MCF_cond_init(_MCF_cond* __cnd)
-  __MCF_noexcept
+_MCF_cond_init(_MCF_cond* __cnd) __MCF_noexcept
   {
     _MCF_cond __temp = __MCF_0_INIT;
     *__cnd = __temp;
@@ -135,8 +128,7 @@ _MCF_cond_init(_MCF_cond* __cnd)
 
 __MCF_COND_INLINE
 size_t
-_MCF_cond_signal_some(_MCF_cond* __cnd, size_t __limit)
-  __MCF_noexcept
+_MCF_cond_signal_some(_MCF_cond* __cnd, size_t __limit) __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     _MCF_cond __old_v;
@@ -149,16 +141,14 @@ _MCF_cond_signal_some(_MCF_cond* __cnd, size_t __limit)
 
 __MCF_COND_INLINE
 size_t
-_MCF_cond_signal(_MCF_cond* __cnd)
-  __MCF_noexcept
+_MCF_cond_signal(_MCF_cond* __cnd) __MCF_noexcept
   {
     return _MCF_cond_signal_some(__cnd, 1);
   }
 
 __MCF_COND_INLINE
 size_t
-_MCF_cond_signal_all(_MCF_cond* __cnd)
-  __MCF_noexcept
+_MCF_cond_signal_all(_MCF_cond* __cnd) __MCF_noexcept
   {
     return _MCF_cond_signal_some(__cnd, SIZE_MAX);
   }

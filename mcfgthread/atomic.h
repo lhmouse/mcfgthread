@@ -303,8 +303,7 @@ __MCF_CXX(extern "C" {)
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 INTEGER
-__MCF_C3(_MCF_atomic_load_,WIDTH,ORDER)(const volatile void* __mem)
-  __MCF_noexcept
+__MCF_C3(_MCF_atomic_load_,WIDTH,ORDER)(const volatile void* __mem) __MCF_noexcept
   {
     return __MCF_atomic_load(E_ATOMICIFY(__mem), E_ORDER_A);
   }
@@ -319,7 +318,7 @@ __MCF_C3(_MCF_atomic_load_,WIDTH,ORDER)(const volatile void* __mem)
 __MCF_ATOMIC_INLINE
 void
 __MCF_C3(_MCF_atomic_load_p,WIDTH,ORDER)(void* __res, const volatile void* __mem)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     INTEGER __rval = __MCF_atomic_load(E_ATOMICIFY(__mem), E_ORDER_A);
     *(INTEGER*) __res = __rval;
@@ -334,7 +333,7 @@ __MCF_C3(_MCF_atomic_load_p,WIDTH,ORDER)(void* __res, const volatile void* __mem
 __MCF_ATOMIC_INLINE
 void
 __MCF_C3(_MCF_atomic_store_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     __MCF_atomic_store(E_ATOMICIFY(__mem), __val, E_ORDER_R);
   }
@@ -349,7 +348,7 @@ __MCF_C3(_MCF_atomic_store_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
 __MCF_ATOMIC_INLINE
 void
 __MCF_C3(_MCF_atomic_store_p,WIDTH,ORDER)(volatile void* __mem, const void* __src)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     INTEGER __val = *(const INTEGER*) __src;
     __MCF_atomic_store(E_ATOMICIFY(__mem), __val, E_ORDER_R);
@@ -364,7 +363,7 @@ __MCF_C3(_MCF_atomic_store_p,WIDTH,ORDER)(volatile void* __mem, const void* __sr
 __MCF_ATOMIC_INLINE
 INTEGER
 __MCF_C3(_MCF_atomic_xchg_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     return __MCF_atomic_xchg(E_ATOMICIFY(__mem), __val, E_ORDER);
   }
@@ -380,8 +379,8 @@ __MCF_C3(_MCF_atomic_xchg_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 void
-__MCF_C3(_MCF_atomic_xchg_p,WIDTH,ORDER)(void* __res, volatile void* __mem, const void* __src)
-  __MCF_noexcept
+__MCF_C3(_MCF_atomic_xchg_p,WIDTH,ORDER)(void* __res, volatile void* __mem,
+      const void* __src) __MCF_noexcept
   {
     INTEGER __val = *(const INTEGER*) __src;
     INTEGER __rval = __MCF_atomic_xchg(E_ATOMICIFY(__mem), __val, E_ORDER);
@@ -405,8 +404,8 @@ __MCF_C3(_MCF_atomic_xchg_p,WIDTH,ORDER)(void* __res, volatile void* __mem, cons
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 bool
-__MCF_C3(_MCF_atomic_cmpxchg_,WIDTH,ORDER)(volatile void* __mem, INTEGER* __cmp, INTEGER __val)
-  __MCF_noexcept
+__MCF_C3(_MCF_atomic_cmpxchg_,WIDTH,ORDER)(volatile void* __mem,
+      INTEGER* __cmp, INTEGER __val) __MCF_noexcept
   {
     return __MCF_atomic_cmpxchg(E_ATOMICIFY(__mem), __cmp, __val, E_ORDER, E_ORDER_A);
   }
@@ -429,8 +428,8 @@ __MCF_C3(_MCF_atomic_cmpxchg_,WIDTH,ORDER)(volatile void* __mem, INTEGER* __cmp,
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 bool
-__MCF_C3(_MCF_atomic_cmpxchg_p,WIDTH,ORDER)(volatile void* __mem, void* __cmp, const void* __src)
-  __MCF_noexcept
+__MCF_C3(_MCF_atomic_cmpxchg_p,WIDTH,ORDER)(volatile void* __mem,
+      void* __cmp, const void* __src) __MCF_noexcept
   {
     INTEGER __cval = *(const INTEGER*) __cmp;
     INTEGER __val = *(const INTEGER*) __src;
@@ -455,8 +454,8 @@ __MCF_C3(_MCF_atomic_cmpxchg_p,WIDTH,ORDER)(volatile void* __mem, void* __cmp, c
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 bool
-__MCF_C3(_MCF_atomic_cmpxchg_weak_,WIDTH,ORDER)(volatile void* __mem, INTEGER* __cmp, INTEGER __val)
-  __MCF_noexcept
+__MCF_C3(_MCF_atomic_cmpxchg_weak_,WIDTH,ORDER)(volatile void* __mem,
+      INTEGER* __cmp, INTEGER __val) __MCF_noexcept
   {
     return __MCF_atomic_cmpxchg_w(E_ATOMICIFY(__mem), __cmp, __val, E_ORDER, E_ORDER_A);
   }
@@ -478,8 +477,8 @@ __MCF_C3(_MCF_atomic_cmpxchg_weak_,WIDTH,ORDER)(volatile void* __mem, INTEGER* _
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 bool
-__MCF_C3(_MCF_atomic_cmpxchg_weak_p,WIDTH,ORDER)(volatile void* __mem, void* __cmp, const void* __src)
-  __MCF_noexcept
+__MCF_C3(_MCF_atomic_cmpxchg_weak_p,WIDTH,ORDER)(volatile void* __mem,
+      void* __cmp, const void* __src) __MCF_noexcept
   {
     INTEGER __cval = *(const INTEGER*) __cmp;
     INTEGER __val = *(const INTEGER*) __src;
@@ -499,7 +498,7 @@ __MCF_C3(_MCF_atomic_cmpxchg_weak_p,WIDTH,ORDER)(volatile void* __mem, void* __c
 __MCF_ATOMIC_INLINE
 INTEGER
 __MCF_C3(_MCF_atomic_xadd_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     return __MCF_atomic_fetch_add(E_ATOMICIFY(__mem), __val, E_ORDER);
   }
@@ -513,7 +512,7 @@ __MCF_C3(_MCF_atomic_xadd_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
 __MCF_ATOMIC_INLINE
 INTEGER
 __MCF_C3(_MCF_atomic_xsub_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     return __MCF_atomic_fetch_sub(E_ATOMICIFY(__mem), __val, E_ORDER);
   }
@@ -528,7 +527,7 @@ __MCF_C3(_MCF_atomic_xsub_,WIDTH,ORDER)(volatile void* __mem, INTEGER __val)
 __MCF_ATOMIC_INLINE
 bool
 __MCF_C3(_MCF_atomic_bt_,WIDTH,ORDER)(const volatile void* __mem, size_t __index)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     UINTEGER __old;
     __MCF_EX UBITINT __m;
@@ -548,7 +547,7 @@ __MCF_C3(_MCF_atomic_bt_,WIDTH,ORDER)(const volatile void* __mem, size_t __index
 __MCF_ATOMIC_INLINE
 bool
 __MCF_C3(_MCF_atomic_bts_,WIDTH,ORDER)(volatile void* __mem, size_t __index)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     UINTEGER __old;
     __MCF_EX UBITINT __m;
@@ -568,7 +567,7 @@ __MCF_C3(_MCF_atomic_bts_,WIDTH,ORDER)(volatile void* __mem, size_t __index)
 __MCF_ATOMIC_INLINE
 bool
 __MCF_C3(_MCF_atomic_btr_,WIDTH,ORDER)(volatile void* __mem, size_t __index)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     UINTEGER __old;
     __MCF_EX UBITINT __m;
@@ -588,7 +587,7 @@ __MCF_C3(_MCF_atomic_btr_,WIDTH,ORDER)(volatile void* __mem, size_t __index)
 __MCF_ATOMIC_INLINE
 bool
 __MCF_C3(_MCF_atomic_btc_,WIDTH,ORDER)(volatile void* __mem, size_t __index)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     UINTEGER __old;
     __MCF_EX UBITINT __m;
@@ -607,8 +606,7 @@ __MCF_C3(_MCF_atomic_btc_,WIDTH,ORDER)(volatile void* __mem, size_t __index)
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 void
-__MCF_C2(_MCF_thread_fence,ORDER)(void)
-  __MCF_noexcept
+__MCF_C2(_MCF_thread_fence,ORDER)(void) __MCF_noexcept
   {
     __MCF_atomic_thread_fence(E_ORDER);
   }
@@ -620,8 +618,7 @@ __MCF_C2(_MCF_thread_fence,ORDER)(void)
  * @since 1.0  */
 __MCF_ATOMIC_INLINE
 void
-__MCF_C2(_MCF_signal_fence,ORDER)(void)
-  __MCF_noexcept
+__MCF_C2(_MCF_signal_fence,ORDER)(void) __MCF_noexcept
   {
     __MCF_atomic_signal_fence(E_ORDER);
   }

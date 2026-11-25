@@ -40,8 +40,7 @@ struct __MCF_mutex
  * @since 1.0  */
 __MCF_MUTEX_INLINE
 void
-_MCF_mutex_init(_MCF_mutex* __mtx)
-  __MCF_noexcept;
+_MCF_mutex_init(_MCF_mutex* __mtx) __MCF_noexcept;
 
 /** Attempts to lock a mutex.
  *
@@ -63,8 +62,7 @@ _MCF_mutex_init(_MCF_mutex* __mtx)
  * @since 1.0  */
 __MCF_MUTEX_IMPORT
 int
-_MCF_mutex_lock_slow(_MCF_mutex* __mtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_mutex_lock_slow(_MCF_mutex* __mtx, const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Attempts to lock a mutex.
  *
@@ -90,8 +88,7 @@ _MCF_mutex_lock_slow(_MCF_mutex* __mtx, const int64_t* __timeout_opt)
  * @since 1.0  */
 __MCF_MUTEX_INLINE
 int
-_MCF_mutex_lock(_MCF_mutex* __mtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_mutex_lock(_MCF_mutex* __mtx, const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Unlocks a mutex.
  *
@@ -103,8 +100,7 @@ _MCF_mutex_lock(_MCF_mutex* __mtx, const int64_t* __timeout_opt)
  * @since 1.0  */
 __MCF_MUTEX_IMPORT
 void
-_MCF_mutex_unlock_slow(_MCF_mutex* __mtx)
-  __MCF_noexcept;
+_MCF_mutex_unlock_slow(_MCF_mutex* __mtx) __MCF_noexcept;
 
 /** Unlocks a mutex.
  *
@@ -120,8 +116,7 @@ _MCF_mutex_unlock_slow(_MCF_mutex* __mtx)
  * @since 1.0  */
 __MCF_MUTEX_INLINE
 void
-_MCF_mutex_unlock(_MCF_mutex* __mtx)
-  __MCF_noexcept;
+_MCF_mutex_unlock(_MCF_mutex* __mtx) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -131,8 +126,7 @@ _MCF_mutex_unlock(_MCF_mutex* __mtx)
  * this file.  */
 __MCF_MUTEX_INLINE
 void
-_MCF_mutex_init(_MCF_mutex* __mtx)
-  __MCF_noexcept
+_MCF_mutex_init(_MCF_mutex* __mtx) __MCF_noexcept
   {
     _MCF_mutex __temp = __MCF_0_INIT;
     *__mtx = __temp;
@@ -140,8 +134,7 @@ _MCF_mutex_init(_MCF_mutex* __mtx)
 
 __MCF_MUTEX_INLINE
 int
-_MCF_mutex_lock(_MCF_mutex* __mtx, const int64_t* __timeout_opt)
-  __MCF_noexcept
+_MCF_mutex_lock(_MCF_mutex* __mtx, const int64_t* __timeout_opt) __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     /* Use raw integers to work around issues with missed optimizations.
@@ -159,8 +152,7 @@ _MCF_mutex_lock(_MCF_mutex* __mtx, const int64_t* __timeout_opt)
 
 __MCF_MUTEX_INLINE
 void
-_MCF_mutex_unlock(_MCF_mutex* __mtx)
-  __MCF_noexcept
+_MCF_mutex_unlock(_MCF_mutex* __mtx) __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     /* Use raw integers to work around issues with missed optimizations.

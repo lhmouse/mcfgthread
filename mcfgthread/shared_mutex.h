@@ -38,8 +38,7 @@ struct __MCF_shared_mutex
  * @since 1.9  */
 __MCF_SHARED_MUTEX_INLINE
 void
-_MCF_shared_mutex_init(_MCF_shared_mutex* __smtx)
-  __MCF_noexcept;
+_MCF_shared_mutex_init(_MCF_shared_mutex* __smtx) __MCF_noexcept;
 
 /** Attempts to lock a shared mutex in shared mode.
  *
@@ -62,8 +61,8 @@ _MCF_shared_mutex_init(_MCF_shared_mutex* __smtx)
  * @since 1.9  */
 __MCF_SHARED_MUTEX_IMPORT
 int
-_MCF_shared_mutex_lock_shared_slow(_MCF_shared_mutex* __smtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_shared_mutex_lock_shared_slow(_MCF_shared_mutex* __smtx,
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Attempts to lock a shared mutex in shared mode.
  *
@@ -91,7 +90,7 @@ _MCF_shared_mutex_lock_shared_slow(_MCF_shared_mutex* __smtx, const int64_t* __t
 __MCF_SHARED_MUTEX_INLINE
 int
 _MCF_shared_mutex_lock_shared(_MCF_shared_mutex* __smtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Attempts to lock a shared mutex in exclusive mode.
  *
@@ -113,8 +112,8 @@ _MCF_shared_mutex_lock_shared(_MCF_shared_mutex* __smtx, const int64_t* __timeou
  * @since 1.9  */
 __MCF_SHARED_MUTEX_IMPORT
 int
-_MCF_shared_mutex_lock_exclusive_slow(_MCF_shared_mutex* __smtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_shared_mutex_lock_exclusive_slow(_MCF_shared_mutex* __smtx,
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Attempts to lock a shared mutex in exclusive mode.
  *
@@ -141,7 +140,7 @@ _MCF_shared_mutex_lock_exclusive_slow(_MCF_shared_mutex* __smtx, const int64_t* 
 __MCF_SHARED_MUTEX_INLINE
 int
 _MCF_shared_mutex_lock_exclusive(_MCF_shared_mutex* __smtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Unlocks a shared mutex.
  *
@@ -154,8 +153,7 @@ _MCF_shared_mutex_lock_exclusive(_MCF_shared_mutex* __smtx, const int64_t* __tim
  * @since 1.9  */
 __MCF_SHARED_MUTEX_IMPORT
 void
-_MCF_shared_mutex_unlock_slow(_MCF_shared_mutex* __smtx)
-  __MCF_noexcept;
+_MCF_shared_mutex_unlock_slow(_MCF_shared_mutex* __smtx) __MCF_noexcept;
 
 /** Unlocks a shared mutex.
  *
@@ -172,8 +170,7 @@ _MCF_shared_mutex_unlock_slow(_MCF_shared_mutex* __smtx)
  * @since 1.9  */
 __MCF_SHARED_MUTEX_INLINE
 void
-_MCF_shared_mutex_unlock(_MCF_shared_mutex* __smtx)
-  __MCF_noexcept;
+_MCF_shared_mutex_unlock(_MCF_shared_mutex* __smtx) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -183,8 +180,7 @@ _MCF_shared_mutex_unlock(_MCF_shared_mutex* __smtx)
  * this file.  */
 __MCF_SHARED_MUTEX_INLINE
 void
-_MCF_shared_mutex_init(_MCF_shared_mutex* __smtx)
-  __MCF_noexcept
+_MCF_shared_mutex_init(_MCF_shared_mutex* __smtx) __MCF_noexcept
   {
     _MCF_shared_mutex __temp = __MCF_0_INIT;
     *__smtx = __temp;
@@ -193,7 +189,7 @@ _MCF_shared_mutex_init(_MCF_shared_mutex* __smtx)
 __MCF_SHARED_MUTEX_INLINE
 int
 _MCF_shared_mutex_lock_shared(_MCF_shared_mutex* __smtx, const int64_t* __timeout_opt)
-  __MCF_noexcept
+      __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     /* Use raw integers to work around issues with missed optimizations.
@@ -212,7 +208,7 @@ _MCF_shared_mutex_lock_shared(_MCF_shared_mutex* __smtx, const int64_t* __timeou
 __MCF_SHARED_MUTEX_INLINE
 int
 _MCF_shared_mutex_lock_exclusive(_MCF_shared_mutex* __smtx, const int64_t* __timeout_opt)
-  __MCF_noexcept
+      __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     /* Use raw integers to work around issues with missed optimizations.
@@ -230,8 +226,7 @@ _MCF_shared_mutex_lock_exclusive(_MCF_shared_mutex* __smtx, const int64_t* __tim
 
 __MCF_SHARED_MUTEX_INLINE
 void
-_MCF_shared_mutex_unlock(_MCF_shared_mutex* __smtx)
-  __MCF_noexcept
+_MCF_shared_mutex_unlock(_MCF_shared_mutex* __smtx) __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     /* Use raw integers to work around issues with missed optimizations.

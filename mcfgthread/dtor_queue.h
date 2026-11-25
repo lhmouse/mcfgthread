@@ -49,8 +49,7 @@ struct __MCF_dtor_queue
 __MCF_DTOR_QUEUE_IMPORT
 int
 __MCF_dtor_queue_reserve_and_push(__MCF_dtor_queue* __queue, uint32_t __reservation,
-                                  const __MCF_dtor_element* __elem)
-  __MCF_noexcept;
+      const __MCF_dtor_element* __elem) __MCF_noexcept;
 
 /** Appends an element to the end of a destructor queue.
  *
@@ -65,7 +64,7 @@ __MCF_dtor_queue_reserve_and_push(__MCF_dtor_queue* __queue, uint32_t __reservat
 __MCF_DTOR_QUEUE_IMPORT
 int
 __MCF_dtor_queue_push(__MCF_dtor_queue* __queue, const __MCF_dtor_element* __elem)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Pops the newest element that matches a DSO from a destructor queue.
  *
@@ -83,8 +82,8 @@ __MCF_dtor_queue_push(__MCF_dtor_queue* __queue, const __MCF_dtor_element* __ele
  * @since 1.0  */
 __MCF_DTOR_QUEUE_IMPORT
 int
-__MCF_dtor_queue_pop(__MCF_dtor_element* __out_elem, __MCF_dtor_queue* __queue, void* __dso)
-  __MCF_noexcept;
+__MCF_dtor_queue_pop(__MCF_dtor_element* __out_elem, __MCF_dtor_queue* __queue,
+      void* __dso) __MCF_noexcept;
 
 /** Removes all elements that match a DSO from a destructor queue.
  *
@@ -96,8 +95,7 @@ __MCF_dtor_queue_pop(__MCF_dtor_element* __out_elem, __MCF_dtor_queue* __queue, 
  * @since 1.0  */
 __MCF_DTOR_QUEUE_IMPORT
 size_t
-__MCF_dtor_queue_remove(__MCF_dtor_queue* __queue, void* __dso)
-  __MCF_noexcept;
+__MCF_dtor_queue_remove(__MCF_dtor_queue* __queue, void* __dso) __MCF_noexcept;
 
 __MCF_CXX(})  /* extern "C"  */
 #endif  /* __MCFGTHREAD_DTOR_QUEUE_  */

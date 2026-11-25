@@ -68,8 +68,7 @@ struct __MCF_tls_key
  * @since 1.0  */
 __MCF_TLS_IMPORT
 _MCF_tls_key*
-_MCF_tls_key_new(__MCF_tls_dtor_any_ __dtor_opt)
-  __MCF_noexcept;
+_MCF_tls_key_new(__MCF_tls_dtor_any_ __dtor_opt) __MCF_noexcept;
 
 /** Gets the reference count of a thread-local key.
  *
@@ -78,8 +77,7 @@ _MCF_tls_key_new(__MCF_tls_dtor_any_ __dtor_opt)
  * @since 1.4  */
 __MCF_TLS_INLINE __MCF_FN_PURE
 int32_t
-_MCF_tls_key_get_ref(const _MCF_tls_key* __key)
-  __MCF_noexcept;
+_MCF_tls_key_get_ref(const _MCF_tls_key* __key) __MCF_noexcept;
 
 /** Increments the reference count of a thread-local key.
  *
@@ -88,8 +86,7 @@ _MCF_tls_key_get_ref(const _MCF_tls_key* __key)
  * @since 1.4  */
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_add_ref(_MCF_tls_key* __key)
-  __MCF_noexcept;
+_MCF_tls_key_add_ref(_MCF_tls_key* __key) __MCF_noexcept;
 
 /** Decrements the reference count of a thread-local key, and if it is reduced to
  * zero, deallocates the thread-local key.
@@ -99,8 +96,7 @@ _MCF_tls_key_add_ref(_MCF_tls_key* __key)
  * @since 1.4  */
 __MCF_TLS_IMPORT
 void
-_MCF_tls_key_drop_ref_nonnull(_MCF_tls_key* __key)
-  __MCF_noexcept;
+_MCF_tls_key_drop_ref_nonnull(_MCF_tls_key* __key) __MCF_noexcept;
 
 /** Decrements the reference count of a thread-local key, and if it is reduced to
  * zero, deallocates the thread-local key.
@@ -112,8 +108,7 @@ _MCF_tls_key_drop_ref_nonnull(_MCF_tls_key* __key)
  * @since 1.4  */
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_drop_ref(_MCF_tls_key* __key_opt)
-  __MCF_noexcept;
+_MCF_tls_key_drop_ref(_MCF_tls_key* __key_opt) __MCF_noexcept;
 
 /** Marks a thread-local key deleted, decrements the reference count of it, and
  * if it is reduced to zero, deallocates the thread-local key.
@@ -129,8 +124,7 @@ _MCF_tls_key_drop_ref(_MCF_tls_key* __key_opt)
  * @since 1.0  */
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_delete_nonnull(_MCF_tls_key* __key)
-  __MCF_noexcept;
+_MCF_tls_key_delete_nonnull(_MCF_tls_key* __key) __MCF_noexcept;
 
 /** Marks a thread-local key deleted, decrements the reference count of it, and
  * if it is reduced to zero, deallocates the thread-local key.
@@ -147,8 +141,7 @@ _MCF_tls_key_delete_nonnull(_MCF_tls_key* __key)
  * @since 1.0  */
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_delete(_MCF_tls_key* __key_opt)
-  __MCF_noexcept;
+_MCF_tls_key_delete(_MCF_tls_key* __key_opt) __MCF_noexcept;
 
 /** Gets the destructor of a thread-local key.
  *
@@ -158,8 +151,7 @@ _MCF_tls_key_delete(_MCF_tls_key* __key_opt)
  * @since 1.4  */
 __MCF_TLS_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 _MCF_tls_dtor*
-_MCF_tls_key_get_destructor(const _MCF_tls_key* __key)
-  __MCF_noexcept;
+_MCF_tls_key_get_destructor(const _MCF_tls_key* __key) __MCF_noexcept;
 
 /** Gets a value from a thread-local table.
  *
@@ -174,7 +166,7 @@ _MCF_tls_key_get_destructor(const _MCF_tls_key* __key)
 __MCF_TLS_IMPORT __MCF_FN_PURE
 void*
 __MCF_tls_table_get(const __MCF_tls_table* __table, const _MCF_tls_key* __key)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Sets a value into a thread-local table.
  *
@@ -191,9 +183,8 @@ __MCF_tls_table_get(const __MCF_tls_table* __table, const _MCF_tls_key* __key)
  * @since 1.4  */
 __MCF_TLS_IMPORT
 int
-__MCF_tls_table_xset(__MCF_tls_table* __table, _MCF_tls_key* __key, void** __old_value_opt,
-                     const void* __value_opt)
-  __MCF_noexcept;
+__MCF_tls_table_xset(__MCF_tls_table* __table, _MCF_tls_key* __key,
+      void** __old_value_opt, const void* __value_opt) __MCF_noexcept;
 
 /** Pops an element from a thread-local table.
  *
@@ -214,7 +205,7 @@ __MCF_tls_table_xset(__MCF_tls_table* __table, _MCF_tls_key* __key, void** __old
 __MCF_TLS_IMPORT
 int
 __MCF_tls_table_pop(__MCF_tls_popped_element* __out_elem_opt, __MCF_tls_table* __table)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -224,16 +215,14 @@ __MCF_tls_table_pop(__MCF_tls_popped_element* __out_elem_opt, __MCF_tls_table* _
  * this file.  */
 __MCF_TLS_INLINE __MCF_FN_PURE
 int32_t
-_MCF_tls_key_get_ref(const _MCF_tls_key* __key)
-  __MCF_noexcept
+_MCF_tls_key_get_ref(const _MCF_tls_key* __key) __MCF_noexcept
   {
     return _MCF_atomic_load_32_rlx(__key->__nref);
   }
 
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_add_ref(_MCF_tls_key* __key)
-  __MCF_noexcept
+_MCF_tls_key_add_ref(_MCF_tls_key* __key) __MCF_noexcept
   {
     int32_t __old_ref = _MCF_atomic_xadd_32_rlx(__key->__nref, 1);
     __MCF_ASSERT(__old_ref < 0x7FFFFFFF);
@@ -242,8 +231,7 @@ _MCF_tls_key_add_ref(_MCF_tls_key* __key)
 
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_drop_ref(_MCF_tls_key* __key_opt)
-  __MCF_noexcept
+_MCF_tls_key_drop_ref(_MCF_tls_key* __key_opt) __MCF_noexcept
   {
     if(__key_opt)
       _MCF_tls_key_drop_ref_nonnull(__key_opt);
@@ -251,8 +239,7 @@ _MCF_tls_key_drop_ref(_MCF_tls_key* __key_opt)
 
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_delete_nonnull(_MCF_tls_key* __key)
-  __MCF_noexcept
+_MCF_tls_key_delete_nonnull(_MCF_tls_key* __key) __MCF_noexcept
   {
     _MCF_atomic_store_b_rlx(__key->__deleted, true);
     _MCF_tls_key_drop_ref_nonnull(__key);
@@ -260,8 +247,7 @@ _MCF_tls_key_delete_nonnull(_MCF_tls_key* __key)
 
 __MCF_TLS_INLINE
 void
-_MCF_tls_key_delete(_MCF_tls_key* __key_opt)
-  __MCF_noexcept
+_MCF_tls_key_delete(_MCF_tls_key* __key_opt) __MCF_noexcept
   {
     if(__key_opt)
       _MCF_tls_key_delete_nonnull(__key_opt);
@@ -269,8 +255,7 @@ _MCF_tls_key_delete(_MCF_tls_key* __key_opt)
 
 __MCF_TLS_INLINE __MCF_CXX11(constexpr) __MCF_FN_PURE
 _MCF_tls_dtor*
-_MCF_tls_key_get_destructor(const _MCF_tls_key* __key)
-  __MCF_noexcept
+_MCF_tls_key_get_destructor(const _MCF_tls_key* __key) __MCF_noexcept
   {
     return __key->__dtor_opt;
   }

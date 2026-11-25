@@ -60,7 +60,7 @@ struct __MCF_gthr_thread_record
 __MCF_GTHR_AUX_INLINE
 void
 __MCF_gthr_call_once_seh(_MCF_once* __once, __MCF_cxa_dtor_any_ __init_proc, void* __arg)
-  __MCF_MAY_THROW;
+      __MCF_MAY_THROW;
 
 /** Converts an absolute time point of `struct timespec` to the number of
  * milliseconds since 1970-01-01T00:00:00Z.
@@ -73,8 +73,7 @@ __MCF_gthr_call_once_seh(_MCF_once* __once, __MCF_cxa_dtor_any_ __init_proc, voi
  * @since 1.0  */
 __MCF_GTHR_AUX_IMPORT __MCF_FN_PURE
 int64_t
-__MCF_gthr_timeout_from_timespec(const __MCF_timespec* __abs_time)
-  __MCF_noexcept;
+__MCF_gthr_timeout_from_timespec(const __MCF_timespec* __abs_time) __MCF_noexcept;
 
 /** Initializes a recursive mutex.
  *
@@ -83,8 +82,7 @@ __MCF_gthr_timeout_from_timespec(const __MCF_timespec* __abs_time)
  * @since 1.0  */
 __MCF_GTHR_AUX_INLINE
 void
-__MCF_gthr_rc_mutex_init(__MCF_gthr_rc_mutex* __rmtx)
-  __MCF_noexcept;
+__MCF_gthr_rc_mutex_init(__MCF_gthr_rc_mutex* __rmtx) __MCF_noexcept;
 
 /** Tests whether the current thread owns a recursive mutex.
  *
@@ -97,8 +95,7 @@ __MCF_gthr_rc_mutex_init(__MCF_gthr_rc_mutex* __rmtx)
  * @since 1.0  */
 __MCF_GTHR_AUX_INLINE
 int
-__MCF_gthr_rc_mutex_recurse(__MCF_gthr_rc_mutex* __rmtx)
-  __MCF_noexcept;
+__MCF_gthr_rc_mutex_recurse(__MCF_gthr_rc_mutex* __rmtx) __MCF_noexcept;
 
 /** Waits for a recursive mutex to become available, and locks it.
  *
@@ -114,7 +111,7 @@ __MCF_gthr_rc_mutex_recurse(__MCF_gthr_rc_mutex* __rmtx)
 __MCF_GTHR_AUX_INLINE
 int
 __MCF_gthr_rc_mutex_wait(__MCF_gthr_rc_mutex* __rmtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Unlocks a recursive mutex.
  *
@@ -128,22 +125,19 @@ __MCF_gthr_rc_mutex_wait(__MCF_gthr_rc_mutex* __rmtx, const int64_t* __timeout_o
  * @since 1.0  */
 __MCF_GTHR_AUX_INLINE
 void
-__MCF_gthr_rc_mutex_release(__MCF_gthr_rc_mutex* __rmtx)
-  __MCF_noexcept;
+__MCF_gthr_rc_mutex_release(__MCF_gthr_rc_mutex* __rmtx) __MCF_noexcept;
 
 /** This callback is to be used with condition variables. The argument is a
  * pointer to an object of type `_MCF_mutex`.  */
 __MCF_GTHR_AUX_IMPORT
 intptr_t
-__MCF_gthr_mutex_unlock_callback(intptr_t __arg)
-  __MCF_noexcept;
+__MCF_gthr_mutex_unlock_callback(intptr_t __arg) __MCF_noexcept;
 
 /** This callback is to be used with condition variables. The argument is a
  * pointer to an object of type `_MCF_mutex`.  */
 __MCF_GTHR_AUX_IMPORT
 void
-__MCF_gthr_mutex_relock_callback(intptr_t __arg, intptr_t __unlocked)
-  __MCF_noexcept;
+__MCF_gthr_mutex_relock_callback(intptr_t __arg, intptr_t __unlocked) __MCF_noexcept;
 
 /** Suspends the current thread on a condition variable.
  *
@@ -166,29 +160,28 @@ __MCF_gthr_mutex_relock_callback(intptr_t __arg, intptr_t __unlocked)
  * @since 1.9  */
 __MCF_GTHR_AUX_IMPORT
 int
-__MCF_gthr_cond_mutex_wait(_MCF_cond* __cnd, _MCF_mutex* __mtx, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+__MCF_gthr_cond_mutex_wait(_MCF_cond* __cnd, _MCF_mutex* __mtx,
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** This callback is to be used with condition variables. The argument is a
  * pointer to an object of type `_MCF_shared_mutex`.  */
 __MCF_GTHR_AUX_IMPORT
 intptr_t
-__MCF_gthr_shared_mutex_unlock_callback(intptr_t __arg)
-  __MCF_noexcept;
+__MCF_gthr_shared_mutex_unlock_callback(intptr_t __arg) __MCF_noexcept;
 
 /** This callback is to be used with condition variables. The argument is a
  * pointer to an object of type `_MCF_shared_mutex`.  */
 __MCF_GTHR_AUX_IMPORT
 void
 __MCF_gthr_shared_mutex_relock_shared_callback(intptr_t __arg, intptr_t __unlocked)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** This callback is to be used with condition variables. The argument is a
  * pointer to an object of type `_MCF_shared_mutex`.  */
 __MCF_GTHR_AUX_IMPORT
 void
 __MCF_gthr_shared_mutex_relock_exclusive_callback(intptr_t __arg, intptr_t __unlocked)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Suspends the current thread on a condition variable.
  *
@@ -213,8 +206,7 @@ __MCF_gthr_shared_mutex_relock_exclusive_callback(intptr_t __arg, intptr_t __unl
 __MCF_GTHR_AUX_IMPORT
 int
 __MCF_gthr_cond_shared_mutex_wait_shared(_MCF_cond* __cnd, _MCF_shared_mutex* __smtx,
-                                         const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Suspends the current thread on a condition variable.
  *
@@ -239,22 +231,20 @@ __MCF_gthr_cond_shared_mutex_wait_shared(_MCF_cond* __cnd, _MCF_shared_mutex* __
 __MCF_GTHR_AUX_IMPORT
 int
 __MCF_gthr_cond_shared_mutex_wait_exclusive(_MCF_cond* __cnd, _MCF_shared_mutex* __smtx,
-                                            const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** This callback is to be used with condition variables. The argument is a
  * pointer to an object of type `__MCF_gthr_rc_mutex`.  */
 __MCF_GTHR_AUX_IMPORT
 intptr_t
-__MCF_gthr_recursive_mutex_unlock_callback(intptr_t __arg)
-  __MCF_noexcept;
+__MCF_gthr_recursive_mutex_unlock_callback(intptr_t __arg) __MCF_noexcept;
 
 /** This callback is to be used with condition variables. The argument is a
  * pointer to an object of type `__MCF_gthr_rc_mutex`.  */
 __MCF_GTHR_AUX_IMPORT
 void
 __MCF_gthr_recursive_mutex_relock_callback(intptr_t __arg, intptr_t __unlocked)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Suspends the current thread on a condition variable.
  *
@@ -279,8 +269,7 @@ __MCF_gthr_recursive_mutex_relock_callback(intptr_t __arg, intptr_t __unlocked)
 __MCF_GTHR_AUX_IMPORT
 int
 __MCF_gthr_cond_recursive_mutex_wait(_MCF_cond* __cnd, __MCF_gthr_rc_mutex* __rmtx,
-                                     const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Creates a thread.
  *
@@ -290,8 +279,7 @@ __MCF_gthr_cond_recursive_mutex_wait(_MCF_cond* __cnd, __MCF_gthr_rc_mutex* __rm
  * @since 2.0  */
 __MCF_GTHR_AUX_IMPORT
 _MCF_thread*
-__MCF_gthr_thread_create_v3(__MCF_gthr_thread_fn* __proc, void* __arg)
-  __MCF_noexcept;
+__MCF_gthr_thread_create_v3(__MCF_gthr_thread_fn* __proc, void* __arg) __MCF_noexcept;
 
 /** Creates a thread.
  *
@@ -305,8 +293,8 @@ __MCF_gthr_thread_create_v3(__MCF_gthr_thread_fn* __proc, void* __arg)
  * @since 2.5  */
 __MCF_GTHR_AUX_IMPORT
 _MCF_thread*
-__MCF_gthr_thread_create_v4(_MCF_thread** __thrdp_opt, __MCF_gthr_thread_fn* __proc, void* __arg)
-  __MCF_noexcept;
+__MCF_gthr_thread_create_v4(_MCF_thread** __thrdp_opt,
+      __MCF_gthr_thread_fn* __proc, void* __arg) __MCF_noexcept;
 
 /** Waits for a thread to terminate.
  *
@@ -320,8 +308,7 @@ __MCF_gthr_thread_create_v4(_MCF_thread** __thrdp_opt, __MCF_gthr_thread_fn* __p
  * @since 2.0  */
 __MCF_GTHR_AUX_IMPORT
 void
-__MCF_gthr_thread_join_v3(_MCF_thread* __thrd, void** __resp_opt)
-  __MCF_noexcept;
+__MCF_gthr_thread_join_v3(_MCF_thread* __thrd, void** __resp_opt) __MCF_noexcept;
 
 /** Terminates the current thread.
  *
@@ -331,8 +318,7 @@ __MCF_gthr_thread_join_v3(_MCF_thread* __thrd, void** __resp_opt)
  * @since 2.0  */
 __MCF_GTHR_AUX_IMPORT __MCF_NEVER_RETURN
 void
-__MCF_gthr_thread_exit_v3(void* __result)
-  __MCF_noexcept;
+__MCF_gthr_thread_exit_v3(void* __result) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -343,7 +329,7 @@ __MCF_gthr_thread_exit_v3(void* __result)
 __MCF_GTHR_AUX_INLINE
 void
 __MCF_gthr_call_once_seh(_MCF_once* __once, __MCF_cxa_dtor_any_ __init_proc, void* __arg)
-  __MCF_MAY_THROW
+      __MCF_MAY_THROW
   {
     int __err = _MCF_once_wait(__once, __MCF_nullptr);
     if(__err == 0)
@@ -356,8 +342,7 @@ __MCF_gthr_call_once_seh(_MCF_once* __once, __MCF_cxa_dtor_any_ __init_proc, voi
 
 __MCF_GTHR_AUX_INLINE
 void
-__MCF_gthr_rc_mutex_init(__MCF_gthr_rc_mutex* __rmtx)
-  __MCF_noexcept
+__MCF_gthr_rc_mutex_init(__MCF_gthr_rc_mutex* __rmtx) __MCF_noexcept
   {
     __rmtx->__owner[0] = 0;
     __rmtx->__depth = 0;
@@ -366,8 +351,7 @@ __MCF_gthr_rc_mutex_init(__MCF_gthr_rc_mutex* __rmtx)
 
 __MCF_GTHR_AUX_INLINE
 int
-__MCF_gthr_rc_mutex_recurse(__MCF_gthr_rc_mutex* __rmtx)
-  __MCF_noexcept
+__MCF_gthr_rc_mutex_recurse(__MCF_gthr_rc_mutex* __rmtx) __MCF_noexcept
   {
     /* Check whether the mutex has already been owned.  */
     if(_MCF_atomic_load_32_rlx(__rmtx->__owner) != __MCF_tid())
@@ -382,7 +366,7 @@ __MCF_gthr_rc_mutex_recurse(__MCF_gthr_rc_mutex* __rmtx)
 __MCF_GTHR_AUX_INLINE
 int
 __MCF_gthr_rc_mutex_wait(__MCF_gthr_rc_mutex* __rmtx, const int64_t* __timeout_opt)
-  __MCF_noexcept
+      __MCF_noexcept
   {
     /* Attempt to take ownership.  */
     int __err = _MCF_mutex_lock(__rmtx->__mutex, __timeout_opt);
@@ -399,8 +383,7 @@ __MCF_gthr_rc_mutex_wait(__MCF_gthr_rc_mutex* __rmtx, const int64_t* __timeout_o
 
 __MCF_GTHR_AUX_INLINE
 void
-__MCF_gthr_rc_mutex_release(__MCF_gthr_rc_mutex* __rmtx)
-  __MCF_noexcept
+__MCF_gthr_rc_mutex_release(__MCF_gthr_rc_mutex* __rmtx) __MCF_noexcept
   {
     /* Reduce a level of recursion.  */
     __MCF_ASSERT(__rmtx->__owner[0] != 0);

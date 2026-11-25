@@ -231,8 +231,7 @@ __MCF_CXX(extern "C" {)
 #if defined __GNUC__ || defined __clang__
 #  define __MCF_ALIAS_NOEXCEPT   __MCF_noexcept
 #  define __MCF_DECLARE_ALIAS(x, fn)  \
-    extern __typeof__(fn) x  \
-      __asm__(__MCF_USYM #fn)  /* no semicolon  */
+    extern __typeof__(fn) x __asm__(__MCF_USYM #fn)  /* no semicolon  */
 #else
 #  define __MCF_ALIAS_NOEXCEPT   __MCF_NOEXCEPT_ON_TYPEDEF
 #  define __MCF_DECLARE_ALIAS(x, fn)  \
@@ -251,8 +250,7 @@ __MCF_CXX(extern "C" {)
  * @since 1.0  */
 __MCF_XGLOBALS_IMPORT __MCF_NEVER_RETURN __MCF_FN_COLD
 void
-__MCF_runtime_failure(const char* __where)
-  __MCF_noexcept;
+__MCF_runtime_failure(const char* __where) __MCF_noexcept;
 
 /** For debug builds, just hard-fail.  */
 #if defined __MCF_DEBUG
@@ -473,8 +471,7 @@ typedef __MCF_cxa_dtor_cdecl* __MCF_tls_dtor_any_;
  * @since 1.0  */
 __MCF_XGLOBALS_IMPORT __MCF_FN_PURE
 uint32_t
-_MCF_get_win32_error(void)
-  __MCF_noexcept;
+_MCF_get_win32_error(void) __MCF_noexcept;
 
 /** Gets the normal page size.
  *
@@ -485,8 +482,7 @@ _MCF_get_win32_error(void)
  * @since 1.4  */
 __MCF_XGLOBALS_IMPORT __MCF_FN_CONST
 size_t
-_MCF_get_page_size(void)
-  __MCF_noexcept;
+_MCF_get_page_size(void) __MCF_noexcept;
 
 /** Gets the number of logical processors in the current processor group.
  *
@@ -500,8 +496,7 @@ _MCF_get_page_size(void)
  * @since 1.4  */
 __MCF_XGLOBALS_IMPORT __MCF_FN_CONST
 size_t
-_MCF_get_processor_count(void)
-  __MCF_noexcept;
+_MCF_get_processor_count(void) __MCF_noexcept;
 
 /** Gets the mask of active processors in the current processor group.
  *
@@ -518,8 +513,7 @@ _MCF_get_processor_count(void)
  * @since 1.4  */
 __MCF_XGLOBALS_IMPORT __MCF_FN_CONST
 uintptr_t
-_MCF_get_active_processor_mask(void)
-  __MCF_noexcept;
+_MCF_get_active_processor_mask(void) __MCF_noexcept;
 
 /** This structure represents the accumulative time of execution of a process or
  * thread. Time values are represented in milliseconds.  */
@@ -540,8 +534,7 @@ struct __MCF_cpu_time
  * @since 2.6  */
 __MCF_XGLOBALS_IMPORT
 void
-_MCF_get_cpu_time(_MCF_cpu_time* __tp)
-  __MCF_noexcept;
+_MCF_get_cpu_time(_MCF_cpu_time* __tp) __MCF_noexcept;
 
 /** Calls `__init_proc(__arg)` exactly once.
  *
@@ -561,8 +554,8 @@ _MCF_get_cpu_time(_MCF_cpu_time* __tp)
  * @since 1.8  */
 __MCF_XGLOBALS_IMPORT
 void
-__MCF_gthr_call_once_seh_take_over(_MCF_once* __once, __MCF_cxa_dtor_any_ __init_proc, void* __arg)
-  __MCF_MAY_THROW;
+__MCF_gthr_call_once_seh_take_over(_MCF_once* __once,
+      __MCF_cxa_dtor_any_ __init_proc, void* __arg) __MCF_MAY_THROW;
 
 /** Calculates the minimum value of two values of type `size_t`.
  *
@@ -572,8 +565,7 @@ __MCF_gthr_call_once_seh_take_over(_MCF_once* __once, __MCF_cxa_dtor_any_ __init
  * @since 1.0  */
 __MCF_ALWAYS_INLINE __MCF_CXX11(constexpr)
 size_t
-_MCF_minz(size_t __x, size_t __y)
-  __MCF_noexcept
+_MCF_minz(size_t __x, size_t __y) __MCF_noexcept
   {
     return (__y < __x) ? __y : __x;
   }
@@ -586,8 +578,7 @@ _MCF_minz(size_t __x, size_t __y)
  * @since 1.0  */
 __MCF_ALWAYS_INLINE __MCF_CXX11(constexpr)
 size_t
-_MCF_maxz(size_t __x, size_t __y)
-  __MCF_noexcept
+_MCF_maxz(size_t __x, size_t __y) __MCF_noexcept
   {
     return (__x < __y) ? __y : __x;
   }
@@ -601,8 +592,7 @@ _MCF_maxz(size_t __x, size_t __y)
  * @since 2.1  */
 __MCF_ALWAYS_INLINE __MCF_CXX11(constexpr)
 uintptr_t
-_MCF_dim(intptr_t __x, intptr_t __y)
-  __MCF_noexcept
+_MCF_dim(intptr_t __x, intptr_t __y) __MCF_noexcept
   {
     return (__x > __y) ? ((uintptr_t) __x - (uintptr_t) __y) : 0;
   }

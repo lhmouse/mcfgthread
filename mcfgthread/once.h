@@ -38,8 +38,7 @@ struct __MCF_once
  * @since 1.0  */
 __MCF_ONCE_INLINE
 void
-_MCF_once_init(_MCF_once* __once)
-  __MCF_noexcept;
+_MCF_once_init(_MCF_once* __once) __MCF_noexcept;
 
 /** Attempts to lock a once-initialization flag.
  *
@@ -66,8 +65,7 @@ _MCF_once_init(_MCF_once* __once)
  * @since 1.0  */
 __MCF_ONCE_IMPORT
 int
-_MCF_once_wait_slow(_MCF_once* __once, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_once_wait_slow(_MCF_once* __once, const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Attempts to lock a once-initialization flag.
  *
@@ -97,8 +95,7 @@ _MCF_once_wait_slow(_MCF_once* __once, const int64_t* __timeout_opt)
  * @since 1.0  */
 __MCF_ONCE_INLINE
 int
-_MCF_once_wait(_MCF_once* __once, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_once_wait(_MCF_once* __once, const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Attempts to lock a once-initialization flag with consume semantics.
  *
@@ -140,7 +137,7 @@ _MCF_once_wait(_MCF_once* __once, const int64_t* __timeout_opt)
 __MCF_ONCE_INLINE
 int
 _MCF_once_consume_wait(_MCF_once* __once, void** __ref_ptr, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 /** Cancels once initialization.
  *
@@ -154,8 +151,7 @@ _MCF_once_consume_wait(_MCF_once* __once, void** __ref_ptr, const int64_t* __tim
  * @since 1.0  */
 __MCF_ONCE_IMPORT
 void
-_MCF_once_abort(_MCF_once* __once)
-  __MCF_noexcept;
+_MCF_once_abort(_MCF_once* __once) __MCF_noexcept;
 
 /** Completes once initialization.
  *
@@ -169,8 +165,7 @@ _MCF_once_abort(_MCF_once* __once)
  * @since 1.0  */
 __MCF_ONCE_IMPORT
 void
-_MCF_once_release(_MCF_once* __once)
-  __MCF_noexcept;
+_MCF_once_release(_MCF_once* __once) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -180,8 +175,7 @@ _MCF_once_release(_MCF_once* __once)
  * this file.  */
 __MCF_ONCE_INLINE
 void
-_MCF_once_init(_MCF_once* __once)
-  __MCF_noexcept
+_MCF_once_init(_MCF_once* __once) __MCF_noexcept
   {
     _MCF_once __temp = __MCF_0_INIT;
     *__once = __temp;
@@ -189,8 +183,7 @@ _MCF_once_init(_MCF_once* __once)
 
 __MCF_ONCE_INLINE
 int
-_MCF_once_wait(_MCF_once* __once, const int64_t* __timeout_opt)
-  __MCF_noexcept
+_MCF_once_wait(_MCF_once* __once, const int64_t* __timeout_opt) __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     /* Use raw integers to allow better optimizations.  */
@@ -205,7 +198,7 @@ _MCF_once_wait(_MCF_once* __once, const int64_t* __timeout_opt)
 __MCF_ONCE_INLINE
 int
 _MCF_once_consume_wait(_MCF_once* __once, void** __ref_ptr, const int64_t* __timeout_opt)
-  __MCF_noexcept
+      __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     /* Use raw integers to allow better optimizations.  */

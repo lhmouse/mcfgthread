@@ -21,20 +21,17 @@ __MCF_CXX(extern "C" {)
  * 7.22.4.5 The _Exit function  */
 __MCF_EXIT_IMPORT __MCF_NEVER_RETURN
 void
-__MCF__Exit(int __status)
-  __MCF_noexcept;
+__MCF__Exit(int __status) __MCF_noexcept;
 
 /** 7.22.4.7 The quick_exit function  */
 __MCF_EXIT_IMPORT __MCF_NEVER_RETURN
 void
-__MCF_quick_exit(int __status)
-  __MCF_noexcept;
+__MCF_quick_exit(int __status) __MCF_noexcept;
 
 /** 7.22.4.4 The exit function  */
 __MCF_EXIT_IMPORT __MCF_NEVER_RETURN
 void
-__MCF_exit(int __status)
-  __MCF_noexcept;
+__MCF_exit(int __status) __MCF_noexcept;
 
 __MCF_CXX(})  /* extern "C"  */
 #endif  /* __MCFGTHREAD_EXIT_  */

@@ -54,8 +54,7 @@ struct __MCF_event
  * @since 1.0  */
 __MCF_EVENT_INLINE
 int
-_MCF_event_init(_MCF_event* __eventp, int __value_init)
-  __MCF_noexcept;
+_MCF_event_init(_MCF_event* __eventp, int __value_init) __MCF_noexcept;
 
 /** Gets the current value of an event.
  *
@@ -64,8 +63,7 @@ _MCF_event_init(_MCF_event* __eventp, int __value_init)
  * @since 1.0  */
 __MCF_EVENT_INLINE
 uint8_t
-_MCF_event_get(const _MCF_event* __eventp)
-  __MCF_noexcept;
+_MCF_event_get(const _MCF_event* __eventp) __MCF_noexcept;
 
 /** Waits for an event until it does NOT contain an undesired value.
  *
@@ -86,8 +84,8 @@ _MCF_event_get(const _MCF_event* __eventp)
  * @since 1.0  */
 __MCF_EVENT_IMPORT
 int
-_MCF_event_await_change_slow(_MCF_event* __eventp, int __undesired, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_event_await_change_slow(_MCF_event* __eventp, int __undesired,
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Waits for an event until it does NOT contain an undesired value.
  *
@@ -111,8 +109,8 @@ _MCF_event_await_change_slow(_MCF_event* __eventp, int __undesired, const int64_
  * @since 1.0  */
 __MCF_EVENT_INLINE
 int
-_MCF_event_await_change(_MCF_event* __eventp, int __undesired, const int64_t* __timeout_opt)
-  __MCF_noexcept;
+_MCF_event_await_change(_MCF_event* __eventp, int __undesired,
+      const int64_t* __timeout_opt) __MCF_noexcept;
 
 /** Sets the value of an event and wakes up all threads.
  *
@@ -124,8 +122,7 @@ _MCF_event_await_change(_MCF_event* __eventp, int __undesired, const int64_t* __
  * @since 1.0  */
 __MCF_EVENT_IMPORT
 int
-_MCF_event_set_slow(_MCF_event* __eventp, int __value)
-  __MCF_noexcept;
+_MCF_event_set_slow(_MCF_event* __eventp, int __value) __MCF_noexcept;
 
 /** Sets the value of an event and wakes up all threads.
  *
@@ -139,8 +136,7 @@ _MCF_event_set_slow(_MCF_event* __eventp, int __value)
  * @since 1.0  */
 __MCF_EVENT_INLINE
 int
-_MCF_event_set(_MCF_event* __eventp, int __value)
-  __MCF_noexcept;
+_MCF_event_set(_MCF_event* __eventp, int __value) __MCF_noexcept;
 
 /** Define inline functions after all declarations.
  *
@@ -150,8 +146,7 @@ _MCF_event_set(_MCF_event* __eventp, int __value)
  * this file.  */
 __MCF_EVENT_INLINE
 int
-_MCF_event_init(_MCF_event* __eventp, int __value_init)
-  __MCF_noexcept
+_MCF_event_init(_MCF_event* __eventp, int __value_init) __MCF_noexcept
   {
     if((__value_init < 0) || (__value_init > _MCF_EVENT_VALUE_MAX))
       return -1;
@@ -165,8 +160,7 @@ _MCF_event_init(_MCF_event* __eventp, int __value_init)
 
 __MCF_EVENT_INLINE
 uint8_t
-_MCF_event_get(const _MCF_event* __eventp)
-  __MCF_noexcept
+_MCF_event_get(const _MCF_event* __eventp) __MCF_noexcept
   {
     _MCF_event __temp;
     _MCF_atomic_load_pptr_rlx(&__temp, __eventp);
@@ -175,8 +169,8 @@ _MCF_event_get(const _MCF_event* __eventp)
 
 __MCF_EVENT_INLINE
 int
-_MCF_event_await_change(_MCF_event* __eventp, int __undesired, const int64_t* __timeout_opt)
-  __MCF_noexcept
+_MCF_event_await_change(_MCF_event* __eventp, int __undesired,
+      const int64_t* __timeout_opt) __MCF_noexcept
   {
 #if __MCF_EXPAND_INLINE_DEFINITIONS
     _MCF_event __old_v;
@@ -189,8 +183,7 @@ _MCF_event_await_change(_MCF_event* __eventp, int __undesired, const int64_t* __
 
 __MCF_EVENT_INLINE
 int
-_MCF_event_set(_MCF_event* __eventp, int __value)
-  __MCF_noexcept
+_MCF_event_set(_MCF_event* __eventp, int __value) __MCF_noexcept
   {
     return _MCF_event_set_slow(__eventp, __value);
   }

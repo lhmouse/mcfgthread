@@ -26,8 +26,7 @@ __MCF_CXX(extern "C" {)
  * @since 1.0  */
 __MCF_CLOCK_IMPORT
 int64_t
-_MCF_utc_now(void)
-  __MCF_noexcept;
+_MCF_utc_now(void) __MCF_noexcept;
 
 /** Gets a more precise value of the system time.
  *
@@ -38,8 +37,7 @@ _MCF_utc_now(void)
  * @since 1.0  */
 __MCF_CLOCK_IMPORT
 double
-_MCF_hires_utc_now(void)
-  __MCF_noexcept;
+_MCF_hires_utc_now(void) __MCF_noexcept;
 
 /** Gets the number of milliseconds since system startup, excluding time when the
  * system is in suspension or hibernation.
@@ -52,8 +50,7 @@ _MCF_hires_utc_now(void)
  * @since 2.4  */
 __MCF_CLOCK_IMPORT
 int64_t
-_MCF_steady_now(void)
-  __MCF_noexcept;
+_MCF_steady_now(void) __MCF_noexcept;
 
 /** Gets the number of milliseconds since system startup, excluding time when the
  * system is in suspension or hibernation.
@@ -65,8 +62,7 @@ _MCF_steady_now(void)
  * @since 2.4  */
 __MCF_CLOCK_IMPORT
 double
-_MCF_hires_steady_now(void)
-  __MCF_noexcept;
+_MCF_hires_steady_now(void) __MCF_noexcept;
 
 /** Gets the number of milliseconds since system startup, including time when the
  * system is in suspension or hibernation.
@@ -78,8 +74,7 @@ _MCF_hires_steady_now(void)
  * @since 1.0  */
 __MCF_CLOCK_IMPORT
 int64_t
-_MCF_tick_count(void)
-  __MCF_noexcept;
+_MCF_tick_count(void) __MCF_noexcept;
 
 /** Gets the number of milliseconds since system startup, including time when the
  * system is in suspension or hibernation.
@@ -91,8 +86,7 @@ _MCF_tick_count(void)
  * @since 2.4  */
 __MCF_CLOCK_IMPORT
 double
-_MCF_hires_tick_count(void)
-  __MCF_noexcept;
+_MCF_hires_tick_count(void) __MCF_noexcept;
 
 /** Gets the value of the high-resolution performance counter as a number of
  * milliseconds.
@@ -104,8 +98,7 @@ _MCF_hires_tick_count(void)
  * @since 1.0  */
 __MCF_CLOCK_IMPORT
 double
-_MCF_perf_counter(void)
-  __MCF_noexcept;
+_MCF_perf_counter(void) __MCF_noexcept;
 
 __MCF_CXX(})  /* extern "C"  */
 #endif  /* __MCFGTHREAD_CLOCK_  */

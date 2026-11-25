@@ -40,8 +40,8 @@ typedef __MCF_gthr_rc_mutex __libcpp_recursive_mutex_t;
 /** Performs one-time initialization, like `pthread_once()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_execute_once(__libcpp_exec_once_flag* __once, __MCF_gthr_once_callback* __init_proc)
-  __MCF_MAY_THROW;
+__MCF_libcxx_execute_once(__libcpp_exec_once_flag* __once,
+      __MCF_gthr_once_callback* __init_proc) __MCF_MAY_THROW;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_execute_once, __MCF_libcxx_execute_once);
@@ -52,7 +52,7 @@ __MCF_DECLARE_ALIAS(__libcpp_execute_once, __MCF_libcxx_execute_once);
 __MCF_LIBCXX_IMPORT
 int
 __MCF_libcxx_tls_create(__libcpp_tls_key* __keyp, _MCF_tls_dtor* __dtor_opt)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_tls_create, __MCF_libcxx_tls_create);
@@ -63,8 +63,7 @@ __MCF_DECLARE_ALIAS(__libcpp_tls_create, __MCF_libcxx_tls_create);
  * This function is currently unused.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_tls_delete(__libcpp_tls_key __key)
-  __MCF_noexcept;
+__MCF_libcxx_tls_delete(__libcpp_tls_key __key) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_tls_delete, __MCF_libcxx_tls_delete);
@@ -74,8 +73,7 @@ __MCF_DECLARE_ALIAS(__libcpp_tls_delete, __MCF_libcxx_tls_delete);
 /** Gets a thread-specific value, like `pthread_getspecific()`.  */
 __MCF_LIBCXX_IMPORT __MCF_FN_PURE
 void*
-__MCF_libcxx_tls_get(__libcpp_tls_key __key)
-  __MCF_noexcept;
+__MCF_libcxx_tls_get(__libcpp_tls_key __key) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_tls_get, __MCF_libcxx_tls_get);
@@ -85,8 +83,7 @@ __MCF_DECLARE_ALIAS(__libcpp_tls_get, __MCF_libcxx_tls_get);
 /** Sets a thread-specific value, like `pthread_setspecific()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_tls_set(__libcpp_tls_key __key, const void* __val_opt)
-  __MCF_noexcept;
+__MCF_libcxx_tls_set(__libcpp_tls_key __key, const void* __val_opt) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_tls_set, __MCF_libcxx_tls_set);
@@ -97,8 +94,7 @@ __MCF_DECLARE_ALIAS(__libcpp_tls_set, __MCF_libcxx_tls_set);
  * This function is currently unused.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_mutex_init(__libcpp_mutex_t* __mtx)
-  __MCF_noexcept;
+__MCF_libcxx_mutex_init(__libcpp_mutex_t* __mtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_mutex_init, __MCF_libcxx_mutex_init);
@@ -108,8 +104,7 @@ __MCF_DECLARE_ALIAS(__libcpp_mutex_init, __MCF_libcxx_mutex_init);
 /** Destroys a mutex. This function does nothing.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_mutex_destroy(__libcpp_mutex_t* __mtx)
-  __MCF_noexcept;
+__MCF_libcxx_mutex_destroy(__libcpp_mutex_t* __mtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_mutex_destroy, __MCF_libcxx_mutex_destroy);
@@ -119,8 +114,7 @@ __MCF_DECLARE_ALIAS(__libcpp_mutex_destroy, __MCF_libcxx_mutex_destroy);
 /** Locks a mutex, like `pthread_mutex_lock()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_mutex_lock(__libcpp_mutex_t* __mtx)
-  __MCF_noexcept;
+__MCF_libcxx_mutex_lock(__libcpp_mutex_t* __mtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_mutex_lock, __MCF_libcxx_mutex_lock);
@@ -130,8 +124,7 @@ __MCF_DECLARE_ALIAS(__libcpp_mutex_lock, __MCF_libcxx_mutex_lock);
 /** Tries locking a mutex without blocking, like `pthread_mutex_trylock()`.  */
 __MCF_LIBCXX_IMPORT
 bool
-__MCF_libcxx_mutex_trylock(__libcpp_mutex_t* __mtx)
-  __MCF_noexcept;
+__MCF_libcxx_mutex_trylock(__libcpp_mutex_t* __mtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_mutex_trylock, __MCF_libcxx_mutex_trylock);
@@ -141,8 +134,7 @@ __MCF_DECLARE_ALIAS(__libcpp_mutex_trylock, __MCF_libcxx_mutex_trylock);
 /** Unlocks a mutex, like `pthread_mutex_unlock()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_mutex_unlock(__libcpp_mutex_t* __mtx)
-  __MCF_noexcept;
+__MCF_libcxx_mutex_unlock(__libcpp_mutex_t* __mtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_mutex_unlock, __MCF_libcxx_mutex_unlock);
@@ -152,8 +144,7 @@ __MCF_DECLARE_ALIAS(__libcpp_mutex_unlock, __MCF_libcxx_mutex_unlock);
 /** Initializes a recursive mutex, like `pthread_mutex_init()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_recursive_mutex_init(__libcpp_recursive_mutex_t* __mtx)
-  __MCF_noexcept;
+__MCF_libcxx_recursive_mutex_init(__libcpp_recursive_mutex_t* __mtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_init, __MCF_libcxx_recursive_mutex_init);
@@ -163,8 +154,7 @@ __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_init, __MCF_libcxx_recursive_mutex_
 /** Destroys a recursive mutex. This function does nothing.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_recursive_mutex_destroy(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_noexcept;
+__MCF_libcxx_recursive_mutex_destroy(__libcpp_recursive_mutex_t* __rmtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_destroy, __MCF_libcxx_recursive_mutex_destroy);
@@ -174,8 +164,7 @@ __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_destroy, __MCF_libcxx_recursive_mut
 /** Locks a recursive mutex, like `pthread_mutex_lock()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_recursive_mutex_lock(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_noexcept;
+__MCF_libcxx_recursive_mutex_lock(__libcpp_recursive_mutex_t* __rmtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_lock, __MCF_libcxx_recursive_mutex_lock);
@@ -186,8 +175,7 @@ __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_lock, __MCF_libcxx_recursive_mutex_
  * `pthread_mutex_trylock()`.  */
 __MCF_LIBCXX_IMPORT
 bool
-__MCF_libcxx_recursive_mutex_trylock(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_noexcept;
+__MCF_libcxx_recursive_mutex_trylock(__libcpp_recursive_mutex_t* __rmtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_trylock, __MCF_libcxx_recursive_mutex_trylock);
@@ -197,8 +185,7 @@ __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_trylock, __MCF_libcxx_recursive_mut
 /** Unlocks a recursive mutex, like `pthread_mutex_unlock()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_recursive_mutex_unlock(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_noexcept;
+__MCF_libcxx_recursive_mutex_unlock(__libcpp_recursive_mutex_t* __rmtx) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_unlock, __MCF_libcxx_recursive_mutex_unlock);
@@ -209,8 +196,7 @@ __MCF_DECLARE_ALIAS(__libcpp_recursive_mutex_unlock, __MCF_libcxx_recursive_mute
  * This function is currently unused.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_condvar_init(__libcpp_condvar_t* __cnd)
-  __MCF_noexcept;
+__MCF_libcxx_condvar_init(__libcpp_condvar_t* __cnd) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_condvar_init, __MCF_libcxx_condvar_init);
@@ -220,8 +206,7 @@ __MCF_DECLARE_ALIAS(__libcpp_condvar_init, __MCF_libcxx_condvar_init);
 /** Destroys a condition variable. This function does nothing.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_condvar_destroy(__libcpp_condvar_t* __cnd)
-  __MCF_noexcept;
+__MCF_libcxx_condvar_destroy(__libcpp_condvar_t* __cnd) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_condvar_destroy, __MCF_libcxx_condvar_destroy);
@@ -232,7 +217,7 @@ __MCF_DECLARE_ALIAS(__libcpp_condvar_destroy, __MCF_libcxx_condvar_destroy);
 __MCF_LIBCXX_IMPORT
 int
 __MCF_libcxx_condvar_wait(__libcpp_condvar_t* __cnd, __libcpp_mutex_t* __mtx)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_condvar_wait, __MCF_libcxx_condvar_wait);
@@ -244,8 +229,7 @@ __MCF_DECLARE_ALIAS(__libcpp_condvar_wait, __MCF_libcxx_condvar_wait);
 __MCF_LIBCXX_IMPORT
 int
 __MCF_libcxx_condvar_timedwait(__libcpp_condvar_t* __cnd, __libcpp_mutex_t* __mtx,
-                               const __libcpp_timespec_t* __abs_time)
-  __MCF_noexcept;
+      const __libcpp_timespec_t* __abs_time) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_condvar_timedwait, __MCF_libcxx_condvar_timedwait);
@@ -256,8 +240,7 @@ __MCF_DECLARE_ALIAS(__libcpp_condvar_timedwait, __MCF_libcxx_condvar_timedwait);
  * `pthread_cond_signal()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_condvar_signal(__libcpp_condvar_t* __cnd)
-  __MCF_noexcept;
+__MCF_libcxx_condvar_signal(__libcpp_condvar_t* __cnd) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_condvar_signal, __MCF_libcxx_condvar_signal);
@@ -268,8 +251,7 @@ __MCF_DECLARE_ALIAS(__libcpp_condvar_signal, __MCF_libcxx_condvar_signal);
  * `pthread_cond_broadcast()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_condvar_broadcast(__libcpp_condvar_t* __cnd)
-  __MCF_noexcept;
+__MCF_libcxx_condvar_broadcast(__libcpp_condvar_t* __cnd) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_condvar_broadcast, __MCF_libcxx_condvar_broadcast);
@@ -279,8 +261,8 @@ __MCF_DECLARE_ALIAS(__libcpp_condvar_broadcast, __MCF_libcxx_condvar_broadcast);
 /** Creates a thread, like `pthread_create()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_thread_create(__libcpp_thread_t* __thrdp, __MCF_gthr_thread_fn* __proc, void* __arg)
-  __MCF_noexcept;
+__MCF_libcxx_thread_create(__libcpp_thread_t* __thrdp,
+      __MCF_gthr_thread_fn* __proc, void* __arg) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_create, __MCF_libcxx_thread_create);
@@ -290,8 +272,7 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_create, __MCF_libcxx_thread_create);
 /** Awaits a thread to terminate and gets its result, like `pthread_join()`.  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_thread_join(const __libcpp_thread_t* __thrdp)
-  __MCF_noexcept;
+__MCF_libcxx_thread_join(const __libcpp_thread_t* __thrdp) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_join, __MCF_libcxx_thread_join);
@@ -301,8 +282,7 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_join, __MCF_libcxx_thread_join);
 /** Detaches a thread, like `pthread_detach()`  */
 __MCF_LIBCXX_IMPORT
 int
-__MCF_libcxx_thread_detach(const __libcpp_thread_t* __thrdp)
-  __MCF_noexcept;
+__MCF_libcxx_thread_detach(const __libcpp_thread_t* __thrdp) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_detach, __MCF_libcxx_thread_detach);
@@ -312,8 +292,7 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_detach, __MCF_libcxx_thread_detach);
 /** Checks whether a thread object is null.  */
 __MCF_LIBCXX_IMPORT __MCF_FN_PURE
 bool
-__MCF_libcxx_thread_isnull(const __libcpp_thread_t* __thrdp)
-  __MCF_noexcept;
+__MCF_libcxx_thread_isnull(const __libcpp_thread_t* __thrdp) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_isnull, __MCF_libcxx_thread_isnull);
@@ -325,8 +304,7 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_isnull, __MCF_libcxx_thread_isnull);
  * `__libcpp_thread_create()`. Otherwise the behavior is undefined.  */
 __MCF_LIBCXX_IMPORT __MCF_FN_CONST
 __libcpp_thread_id
-__MCF_libcxx_thread_get_current_id(void)
-  __MCF_noexcept;
+__MCF_libcxx_thread_get_current_id(void) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_get_current_id, __MCF_libcxx_thread_get_current_id);
@@ -336,8 +314,7 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_get_current_id, __MCF_libcxx_thread_get_curr
 /** Gets the ID of another thread.  */
 __MCF_LIBCXX_IMPORT __MCF_FN_PURE
 __libcpp_thread_id
-__MCF_libcxx_thread_get_id(const __libcpp_thread_t* __thrdp)
-  __MCF_noexcept;
+__MCF_libcxx_thread_get_id(const __libcpp_thread_t* __thrdp) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_get_id, __MCF_libcxx_thread_get_id);
@@ -348,7 +325,7 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_get_id, __MCF_libcxx_thread_get_id);
 __MCF_LIBCXX_IMPORT __MCF_FN_CONST
 bool
 __MCF_libcxx_thread_id_equal(__libcpp_thread_id __t1, __libcpp_thread_id __t2)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_id_equal, __MCF_libcxx_thread_id_equal);
@@ -359,7 +336,7 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_id_equal, __MCF_libcxx_thread_id_equal);
 __MCF_LIBCXX_IMPORT __MCF_FN_CONST
 bool
 __MCF_libcxx_thread_id_less(__libcpp_thread_id __t1, __libcpp_thread_id __t2)
-  __MCF_noexcept;
+      __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_id_less, __MCF_libcxx_thread_id_less);
@@ -369,14 +346,12 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_id_less, __MCF_libcxx_thread_id_less);
 /** Suspends execution of the current thread for an amount of time.  */
 __MCF_LIBCXX_IMPORT
 void
-__MCF_libcxx_thread_sleep_for_ns_count(int64_t __ns)
-  __MCF_noexcept;
+__MCF_libcxx_thread_sleep_for_ns_count(int64_t __ns) __MCF_noexcept;
 
 #ifdef _LIBCPP___CHRONO_DURATION_H
 __MCF_ALWAYS_INLINE
 void
-__libcpp_thread_sleep_for(const chrono::nanoseconds& __ns)
-  __MCF_noexcept
+__libcpp_thread_sleep_for(const chrono::nanoseconds& __ns) __MCF_noexcept
   {
     __MCF_libcxx_thread_sleep_for_ns_count(__ns.count());
   }
@@ -385,8 +360,7 @@ __libcpp_thread_sleep_for(const chrono::nanoseconds& __ns)
 /** Gives up the current time slice, like `sched_yield()`.  */
 __MCF_LIBCXX_IMPORT
 void
-__MCF_libcxx_thread_yield(void)
-  __MCF_noexcept;
+__MCF_libcxx_thread_yield(void) __MCF_noexcept;
 
 #ifndef __MCF_LIBCXX_NO_ALIASES
 __MCF_DECLARE_ALIAS(__libcpp_thread_yield, __MCF_libcxx_thread_yield);
@@ -401,8 +375,8 @@ __MCF_DECLARE_ALIAS(__libcpp_thread_yield, __MCF_libcxx_thread_yield);
  * this file.  */
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_execute_once(__libcpp_exec_once_flag* __once, __MCF_gthr_once_callback* __init_proc)
-  __MCF_MAY_THROW
+__MCF_libcxx_execute_once(__libcpp_exec_once_flag* __once,
+      __MCF_gthr_once_callback* __init_proc) __MCF_MAY_THROW
   {
     __MCF_EX __MCF_gthr_call_once_seh(__once,
         __MCF_CAST_PTR(__MCF_cxa_dtor_thiscall, __init_proc), __MCF_nullptr);
@@ -412,7 +386,7 @@ __MCF_libcxx_execute_once(__libcpp_exec_once_flag* __once, __MCF_gthr_once_callb
 __MCF_LIBCXX_INLINE
 int
 __MCF_libcxx_tls_create(__libcpp_tls_key* __keyp, _MCF_tls_dtor* __dtor_opt)
-  __MCF_ALIAS_NOEXCEPT
+      __MCF_ALIAS_NOEXCEPT
   {
     _MCF_tls_key* __key = __MCF_EX _MCF_tls_key_new(__dtor_opt);
     *__keyp = __key;
@@ -421,8 +395,7 @@ __MCF_libcxx_tls_create(__libcpp_tls_key* __keyp, _MCF_tls_dtor* __dtor_opt)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_tls_delete(__libcpp_tls_key __key)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_tls_delete(__libcpp_tls_key __key) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_tls_key_delete(__key);
     return 0;
@@ -430,16 +403,14 @@ __MCF_libcxx_tls_delete(__libcpp_tls_key __key)
 
 __MCF_LIBCXX_INLINE __MCF_FN_PURE
 void*
-__MCF_libcxx_tls_get(__libcpp_tls_key __key)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_tls_get(__libcpp_tls_key __key) __MCF_ALIAS_NOEXCEPT
   {
     return _MCF_tls_get(__key);
   }
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_tls_set(__libcpp_tls_key __key, const void* __val_opt)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_tls_set(__libcpp_tls_key __key, const void* __val_opt) __MCF_ALIAS_NOEXCEPT
   {
     int __err = _MCF_tls_set(__key, __val_opt);
     return (__err != 0) ? EINVAL : 0;
@@ -447,8 +418,7 @@ __MCF_libcxx_tls_set(__libcpp_tls_key __key, const void* __val_opt)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_mutex_init(__libcpp_mutex_t* __mtx)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_mutex_init(__libcpp_mutex_t* __mtx) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_mutex_init(__mtx);
     return 0;
@@ -456,8 +426,7 @@ __MCF_libcxx_mutex_init(__libcpp_mutex_t* __mtx)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_mutex_destroy(__libcpp_mutex_t* __mtx)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_mutex_destroy(__libcpp_mutex_t* __mtx) __MCF_ALIAS_NOEXCEPT
   {
     (void) __mtx;
     return 0;
@@ -465,8 +434,7 @@ __MCF_libcxx_mutex_destroy(__libcpp_mutex_t* __mtx)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_mutex_lock(__libcpp_mutex_t* __mtx)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_mutex_lock(__libcpp_mutex_t* __mtx) __MCF_ALIAS_NOEXCEPT
   {
     int __err = _MCF_mutex_lock(__mtx, __MCF_nullptr);
     __MCF_ASSERT(__err == 0);
@@ -475,8 +443,7 @@ __MCF_libcxx_mutex_lock(__libcpp_mutex_t* __mtx)
 
 __MCF_LIBCXX_INLINE
 bool
-__MCF_libcxx_mutex_trylock(__libcpp_mutex_t* __mtx)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_mutex_trylock(__libcpp_mutex_t* __mtx) __MCF_ALIAS_NOEXCEPT
   {
     int64_t __timeout = 0;
     int __err = _MCF_mutex_lock(__mtx, &__timeout);
@@ -485,8 +452,7 @@ __MCF_libcxx_mutex_trylock(__libcpp_mutex_t* __mtx)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_mutex_unlock(__libcpp_mutex_t* __mtx)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_mutex_unlock(__libcpp_mutex_t* __mtx) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_mutex_unlock(__mtx);
     return 0;
@@ -494,8 +460,7 @@ __MCF_libcxx_mutex_unlock(__libcpp_mutex_t* __mtx)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_recursive_mutex_init(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_recursive_mutex_init(__libcpp_recursive_mutex_t* __rmtx) __MCF_ALIAS_NOEXCEPT
   {
     __MCF_gthr_rc_mutex_init(__rmtx);
     return 0;
@@ -504,7 +469,7 @@ __MCF_libcxx_recursive_mutex_init(__libcpp_recursive_mutex_t* __rmtx)
 __MCF_LIBCXX_INLINE
 int
 __MCF_libcxx_recursive_mutex_destroy(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_ALIAS_NOEXCEPT
+      __MCF_ALIAS_NOEXCEPT
   {
     (void) __rmtx;
     return 0;
@@ -512,8 +477,7 @@ __MCF_libcxx_recursive_mutex_destroy(__libcpp_recursive_mutex_t* __rmtx)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_recursive_mutex_lock(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_recursive_mutex_lock(__libcpp_recursive_mutex_t* __rmtx) __MCF_ALIAS_NOEXCEPT
   {
     int __err = __MCF_gthr_rc_mutex_recurse(__rmtx);
     if(__err == 0)
@@ -527,7 +491,7 @@ __MCF_libcxx_recursive_mutex_lock(__libcpp_recursive_mutex_t* __rmtx)
 __MCF_LIBCXX_INLINE
 bool
 __MCF_libcxx_recursive_mutex_trylock(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_ALIAS_NOEXCEPT
+      __MCF_ALIAS_NOEXCEPT
   {
     int64_t __timeout;
     int __err = __MCF_gthr_rc_mutex_recurse(__rmtx);
@@ -542,7 +506,7 @@ __MCF_libcxx_recursive_mutex_trylock(__libcpp_recursive_mutex_t* __rmtx)
 __MCF_LIBCXX_INLINE
 int
 __MCF_libcxx_recursive_mutex_unlock(__libcpp_recursive_mutex_t* __rmtx)
-  __MCF_ALIAS_NOEXCEPT
+      __MCF_ALIAS_NOEXCEPT
   {
     __MCF_gthr_rc_mutex_release(__rmtx);
     return 0;
@@ -550,8 +514,7 @@ __MCF_libcxx_recursive_mutex_unlock(__libcpp_recursive_mutex_t* __rmtx)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_condvar_init(__libcpp_condvar_t* __cnd)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_condvar_init(__libcpp_condvar_t* __cnd) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_cond_init(__cnd);
     return 0;
@@ -559,8 +522,7 @@ __MCF_libcxx_condvar_init(__libcpp_condvar_t* __cnd)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_condvar_destroy(__libcpp_condvar_t* __cnd)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_condvar_destroy(__libcpp_condvar_t* __cnd) __MCF_ALIAS_NOEXCEPT
   {
     (void) __cnd;
     return 0;
@@ -569,7 +531,7 @@ __MCF_libcxx_condvar_destroy(__libcpp_condvar_t* __cnd)
 __MCF_LIBCXX_INLINE
 int
 __MCF_libcxx_condvar_wait(__libcpp_condvar_t* __cnd, __libcpp_mutex_t* __mtx)
-  __MCF_ALIAS_NOEXCEPT
+      __MCF_ALIAS_NOEXCEPT
   {
     int __err = __MCF_gthr_cond_mutex_wait(__cnd, __mtx, __MCF_nullptr);
     __MCF_ASSERT(__err == 0);
@@ -579,8 +541,7 @@ __MCF_libcxx_condvar_wait(__libcpp_condvar_t* __cnd, __libcpp_mutex_t* __mtx)
 __MCF_LIBCXX_INLINE
 int
 __MCF_libcxx_condvar_timedwait(__libcpp_condvar_t* __cnd, __libcpp_mutex_t* __mtx,
-                               const __libcpp_timespec_t* __abs_time)
-  __MCF_ALIAS_NOEXCEPT
+      const __libcpp_timespec_t* __abs_time) __MCF_ALIAS_NOEXCEPT
   {
     int64_t __timeout = __MCF_gthr_timeout_from_timespec(__abs_time);
     int __err = __MCF_gthr_cond_mutex_wait(__cnd, __mtx, &__timeout);
@@ -589,8 +550,7 @@ __MCF_libcxx_condvar_timedwait(__libcpp_condvar_t* __cnd, __libcpp_mutex_t* __mt
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_condvar_signal(__libcpp_condvar_t* __cnd)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_condvar_signal(__libcpp_condvar_t* __cnd) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_cond_signal(__cnd);
     return 0;
@@ -598,8 +558,7 @@ __MCF_libcxx_condvar_signal(__libcpp_condvar_t* __cnd)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_condvar_broadcast(__libcpp_condvar_t* __cnd)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_condvar_broadcast(__libcpp_condvar_t* __cnd) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_cond_signal_all(__cnd);
     return 0;
@@ -607,8 +566,8 @@ __MCF_libcxx_condvar_broadcast(__libcpp_condvar_t* __cnd)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_thread_create(__libcpp_thread_t* __thrdp, __MCF_gthr_thread_fn* __proc, void* __arg)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_thread_create(__libcpp_thread_t* __thrdp,
+      __MCF_gthr_thread_fn* __proc, void* __arg) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_thread* __thrd = __MCF_gthr_thread_create_v4(__thrdp, __proc, __arg);
     return (__thrd == __MCF_nullptr) ? EAGAIN : 0;
@@ -616,8 +575,7 @@ __MCF_libcxx_thread_create(__libcpp_thread_t* __thrdp, __MCF_gthr_thread_fn* __p
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_thread_join(const __libcpp_thread_t* __thrdp)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_thread_join(const __libcpp_thread_t* __thrdp) __MCF_ALIAS_NOEXCEPT
   {
     __MCF_gthr_thread_join_v3(*__thrdp, __MCF_nullptr);
     return 0;
@@ -625,8 +583,7 @@ __MCF_libcxx_thread_join(const __libcpp_thread_t* __thrdp)
 
 __MCF_LIBCXX_INLINE
 int
-__MCF_libcxx_thread_detach(const __libcpp_thread_t* __thrdp)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_thread_detach(const __libcpp_thread_t* __thrdp) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_thread_drop_ref(*__thrdp);
     return 0;
@@ -634,24 +591,21 @@ __MCF_libcxx_thread_detach(const __libcpp_thread_t* __thrdp)
 
 __MCF_LIBCXX_INLINE __MCF_FN_PURE
 bool
-__MCF_libcxx_thread_isnull(const __libcpp_thread_t* __thrdp)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_thread_isnull(const __libcpp_thread_t* __thrdp) __MCF_ALIAS_NOEXCEPT
   {
     return *__thrdp == _LIBCPP_NULL_THREAD;
   }
 
 __MCF_LIBCXX_INLINE __MCF_FN_CONST
 __libcpp_thread_id
-__MCF_libcxx_thread_get_current_id(void)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_thread_get_current_id(void) __MCF_ALIAS_NOEXCEPT
   {
     return _MCF_thread_self_tid();
   }
 
 __MCF_LIBCXX_INLINE __MCF_FN_PURE
 __libcpp_thread_id
-__MCF_libcxx_thread_get_id(const __libcpp_thread_t* __thrdp)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_thread_get_id(const __libcpp_thread_t* __thrdp) __MCF_ALIAS_NOEXCEPT
   {
     return _MCF_thread_get_tid(*__thrdp);
   }
@@ -659,7 +613,7 @@ __MCF_libcxx_thread_get_id(const __libcpp_thread_t* __thrdp)
 __MCF_LIBCXX_INLINE __MCF_FN_CONST
 bool
 __MCF_libcxx_thread_id_equal(__libcpp_thread_id __t1, __libcpp_thread_id __t2)
-  __MCF_ALIAS_NOEXCEPT
+      __MCF_ALIAS_NOEXCEPT
   {
     return __t1 == __t2;
   }
@@ -667,15 +621,14 @@ __MCF_libcxx_thread_id_equal(__libcpp_thread_id __t1, __libcpp_thread_id __t2)
 __MCF_LIBCXX_INLINE __MCF_FN_CONST
 bool
 __MCF_libcxx_thread_id_less(__libcpp_thread_id __t1, __libcpp_thread_id __t2)
-  __MCF_ALIAS_NOEXCEPT
+      __MCF_ALIAS_NOEXCEPT
   {
     return __t1 < __t2;
   }
 
 __MCF_LIBCXX_INLINE
 void
-__MCF_libcxx_thread_yield(void)
-  __MCF_ALIAS_NOEXCEPT
+__MCF_libcxx_thread_yield(void) __MCF_ALIAS_NOEXCEPT
   {
     _MCF_yield();
   }
