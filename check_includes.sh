@@ -29,4 +29,4 @@ find "${PWD}/mcfgthread" -name '*.[hc]'  \
 
 find "${PWD}/mcfgthread" -name '*.[hc]pp'  \
   | xargs -n 1 -P $(nproc) --  \
-    sh -xec '${CXX} ${CPPFLAGS} -x c++ -std=c++11 $1 -S -o /dev/null' 0
+    sh -xec '${CXX} ${CPPFLAGS} -x c++ -std=c++11 -Wold-style-cast $1 -S -o /dev/null' 0
