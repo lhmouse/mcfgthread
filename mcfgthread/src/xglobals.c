@@ -712,7 +712,7 @@ typeof_TlsGetValue2* __MCF_crt_TlsGetValue2 = __MCF_BAD_PTR;
  * all instances of this pointer in the same process should point to the
  * same memory. The initializer prevents it from being placed into the
  * `.bss` section.  */
-__MCF_crt_xglobals* restrict __MCF_g = __MCF_BAD_PTR;
+__MCF_crt_xglobals* __MCF_g = __MCF_BAD_PTR;
 
 #ifdef __MCF_IN_DLL
 
@@ -741,7 +741,7 @@ DllMainCRTStartup(PVOID instance, ULONG reason, PVOID reserved)
       {
       case DLL_PROCESS_ATTACH:
         __MCF_gthread_initialize_globals();
-        VirtualProtect((void*) &__MCF_g, sizeof(__MCF_g), PAGE_READONLY, &(DWORD){ 0 } );
+        VirtualProtect(&__MCF_g, sizeof(__MCF_g), PAGE_READONLY, &(DWORD){ 0 } );
         return true;
 
       case DLL_THREAD_DETACH:

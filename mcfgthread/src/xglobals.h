@@ -345,7 +345,7 @@ struct __MCF_crt_xglobals
 
 /** This is a pointer to the process-specific named shared memory in the
  * current module.  */
-extern __MCF_crt_xglobals* __MCF_XGLOBALS_READONLY restrict __MCF_g;
+extern __MCF_crt_xglobals* __MCF_XGLOBALS_READONLY __MCF_g;
 
 /** These are utility macros for accessing fields in the named shared memory
  * with version checking.  */
