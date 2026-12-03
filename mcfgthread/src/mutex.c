@@ -107,7 +107,6 @@ _MCF_mutex_lock_slow(_MCF_mutex* mtx, const int64_t* timeout_opt)
      * `new.__sp_mask` may have been set.  */
     if(sp_budget != 0) {
       __MCF_ASSERT(sp_mask != 0);
-
       while((sp_budget != 0) && (sp_mask != 0)) {
         sp_budget --;
 
