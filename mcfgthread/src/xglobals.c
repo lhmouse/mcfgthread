@@ -737,8 +737,7 @@ DllMainCRTStartup(PVOID instance, ULONG reason, PVOID reserved)
     (void) instance;
     (void) reserved;
 
-    switch(reason)
-      {
+    switch(reason) {
       case DLL_PROCESS_ATTACH:
         __MCF_gthread_initialize_globals();
         VirtualProtect(&__MCF_g, sizeof(__MCF_g), PAGE_READONLY, &(DWORD){ 0 } );
@@ -750,7 +749,7 @@ DllMainCRTStartup(PVOID instance, ULONG reason, PVOID reserved)
 
       default:
         return true;
-      }
+    }
   }
 
 __MCF_DLLEXPORT __attribute__((__flatten__))
@@ -1160,8 +1159,7 @@ do_tls_callback(PVOID module, ULONG reason, PVOID reserved)
     (void) module;
     (void) reserved;
 
-    switch(reason)
-      {
+    switch(reason) {
       case DLL_PROCESS_ATTACH:
         __MCF_gthread_initialize_globals();
         return;
@@ -1172,7 +1170,7 @@ do_tls_callback(PVOID module, ULONG reason, PVOID reserved)
 
       default:
         return;
-      }
+    }
   }
 
 /** This requires the main executable be linked with 'tlssup.o'. Such

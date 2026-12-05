@@ -416,8 +416,7 @@ __MCF_C11_INLINE
 int
 __MCF_c11_mtx_init(mtx_t* __mtx, int __type) __MCF_ALIAS_NOEXCEPT
   {
-    switch(__type)
-      {
+    switch(__type) {
       case mtx_plain:
       case mtx_timed:
       case mtx_plain | mtx_recursive:
@@ -430,7 +429,7 @@ __MCF_c11_mtx_init(mtx_t* __mtx, int __type) __MCF_ALIAS_NOEXCEPT
       default:
         /* Reject the invalid `__type`.  */
         return thrd_error;
-      }
+    }
   }
 
 __MCF_ALWAYS_INLINE
