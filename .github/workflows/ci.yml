@@ -177,12 +177,12 @@ jobs:
 
       - name: Install dependencies
         run: >-
-             pip3 install --break-system-packages meson unzip
+             pip3 install --break-system-packages meson
 
       - name: Download LLVM MinGW
         run: >-
              curl.exe -LO "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-aarch64.zip" &&
-             unzip llvm-mingw-20260602-ucrt-aarch64.zip &&
+             tar.exe -xf llvm-mingw-20260602-ucrt-aarch64.zip &&
              cvpa llvm-mingw-20260602-ucrt-aarch64/bin | tee -a "${env:GITHUB_PATH}"
 
       - name: Configure
@@ -215,12 +215,12 @@ jobs:
 
       - name: Install dependencies
         run: >-
-             pip3 install --break-system-packages meson unzip
+             pip3 install --break-system-packages meson
 
       - name: Download LLVM MinGW
         run: >-
              curl.exe -LO "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-aarch64.zip" &&
-             unzip llvm-mingw-20260602-ucrt-aarch64.zip &&
+             tar.exe -xf llvm-mingw-20260602-ucrt-aarch64.zip &&
              cvpa llvm-mingw-20260602-ucrt-aarch64/bin | tee -a "${env:GITHUB_PATH}"
 
       - name: Configure
@@ -363,12 +363,12 @@ jobs:
 
       - name: Install dependencies
         run: >-
-             pip3 install --break-system-packages meson unzip
+             pip3 install --break-system-packages meson
 
       - name: Download LLVM MinGW
         run: >-
              curl.exe -LO "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-i686.zip" &&
-             unzip llvm-mingw-20260602-ucrt-i686.zip &&
+             tar.exe -xf llvm-mingw-20260602-ucrt-i686.zip &&
              cvpa llvm-mingw-20260602-ucrt-i686/bin | tee -a "${env:GITHUB_PATH}"
 
       - name: Configure
@@ -401,12 +401,12 @@ jobs:
 
       - name: Install dependencies
         run: >-
-             pip3 install --break-system-packages meson unzip
+             pip3 install --break-system-packages meson
 
       - name: Download LLVM MinGW
         run: >-
              curl.exe -LO "https://github.com/mstorsjo/llvm-mingw/releases/download/20260602/llvm-mingw-20260602-ucrt-aarch64.zip" &&
-             unzip llvm-mingw-20260602-ucrt-aarch64.zip &&
+             tar.exe -xf llvm-mingw-20260602-ucrt-aarch64.zip &&
              cvpa llvm-mingw-20260602-ucrt-aarch64/bin | tee -a "${env:GITHUB_PATH}"
 
       - name: Configure
