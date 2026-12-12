@@ -99,6 +99,7 @@ _MCF_event_set_slow(_MCF_event* event, int value)
 
       wake_num = old.__nsleep;
       new.__value = (uint8_t) value;
+      new.__reserved_bit = 0;
       new.__nsleep = 0;
 
       if(_MCF_atomic_cmpxchg_weak_pptr_rel(event, &old, &new))
