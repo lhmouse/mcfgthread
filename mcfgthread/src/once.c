@@ -107,7 +107,7 @@ _MCF_once_abort(_MCF_once* once)
     _MCF_atomic_load_pptr_rlx(&old, once);
     for(;;) {
       wake_one = old.__nsleep != 0;
-      new.__ready = old.__ready;
+      new.__ready = 0;
       new.__locked = 0;
       new.__nsleep = (old.__nsleep - wake_one) & (UINTPTR_MAX >> 9);
 
