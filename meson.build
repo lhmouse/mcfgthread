@@ -217,8 +217,8 @@ endif
 ver = { 'abi_major': meson.project_version().split('.')[0],
         'abi_minor': meson.project_version().split('.')[1],
         'abi_string': meson.project_version(),
-        'url': project_url,
-        'bugs': project_bugs }
+        'project_url': project_url,
+        'project_bugs': project_bugs }
 
 version_h = configure_file(output: 'version.h',
                            input: 'mcfgthread/version.h.in',
