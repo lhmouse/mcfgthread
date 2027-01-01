@@ -111,7 +111,7 @@ jobs:
         run: >-
              pacman -Sy ;
              pacman -S --needed --noconfirm
-             mingw-w64-i686-{headers,crt,gcc,meson,ninja}
+             meson ninja mingw-w64-i686-{headers,crt,gcc}
 
       - name: Configure
         run: >-
