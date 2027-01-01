@@ -111,21 +111,22 @@ jobs:
         run: >-
              pacman -Sy ;
              pacman -S --needed --noconfirm
-             meson ninja mingw-w64-i686-{headers,crt,gcc}
+             mingw-w64-i686-{headers,crt,gcc,ninja}
+             mingw-w64-ucrt-x86_64-meson
 
       - name: Configure
         run: >-
-             meson setup -Ddebug=true -Doptimization=s build_ci
+             /ucrt64/bin/meson setup -Ddebug=true -Doptimization=s build_ci
              --prefix $PWD/build_pkg
 
       - name: Build
-        run: meson compile -Cbuild_ci
+        run: /ucrt64/bin/meson compile -Cbuild_ci
 
       - name: Run tests
-        run: meson test -Cbuild_ci --print-errorlogs
+        run: /ucrt64/bin/meson test -Cbuild_ci --print-errorlogs
 
       - name: Install
-        run: meson install -Cbuild_ci --strip
+        run: /ucrt64/bin/meson install -Cbuild_ci --strip
 
       - uses: actions/upload-artifact@v7
         with: { path: build_pkg, name: 'x86-32_mingw-w64_gcc' }
