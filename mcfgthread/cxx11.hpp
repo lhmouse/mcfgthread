@@ -1,5 +1,5 @@
 // This file is part of MCF Gthread.
-// Copyright (C) 2022-2026 LH_Mouse. All wrongs reserved.
+// Copyright (C) 2022-2027 LH_Mouse. All wrongs reserved.
 //
 // MCF Gthread is free software. Licensing information is included in
 // LICENSE.md as a whole. The GCC Runtime Library Exception applies
